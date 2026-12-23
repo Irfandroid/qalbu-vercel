@@ -147,7 +147,7 @@ Console memakai saldo pay-as-you-go (free tier chat model ditolak untuk klien lu
 |---|---|---|
 | API + frontend | [Render](https://render.com) Web Service (Docker) | Free tier tidur setelah 15 menit idle, cold start ~1 menit, RAM 512 MB |
 | Database | [Supabase](https://supabase.com) PostgreSQL + pgvector | Free tier 500 MB, pause setelah 7 hari tanpa aktivitas, 2 project aktif |
-| LLM | [OpenCode Console](https://opencode.ai/console) | `deepseek-v4.1-flash` $0.12/$0.48 per 1M token |
+| LLM | [OpenCode Console](https://opencode.ai/console) | `deepseek-v4.1-flash` $0.15/$0.60 per 1M token |
 | Embedding | [OpenCode Console](https://opencode.ai/console) | `qwen3-embedding-8b` $0.01 per 1M token; request `dimensions=768` |
 
 OpenCode Go (`OPENCODE_BASE_URL=https://opencode.ai/inference/go`, $10/bln dengan allowance
@@ -234,7 +234,7 @@ Riwayat chat tetap hanya di `localStorage` browser dan tidak disimpan server.
 Chat runtime tetap membaca Supabase, bukan memanggil API Kemenag per request: retrieval butuh
 embedding yang sudah tersimpan. API Kemenag dipakai untuk mengisi dan memperbarui corpus.
 
-Alur harian di [`.github/workflows/supabase-sync.yml`](.github/workflows/supabase-sync.yml):
+Alur harian di [`.github/workflows/supabase-sync.yml`](https://github.com/Irfandroid/qalbu-rag/blob/main/.github/workflows/supabase-sync.yml):
 
 1. Login ke API Kemenag dengan kredensial akun yang sudah disetujui LPMQ.
 2. Ambil seluruh ayat di manifest langsung dari API (bukan cache lokal).
