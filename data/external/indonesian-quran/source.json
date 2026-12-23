@@ -1,0 +1,9 @@
+{
+  "dataset": "qalbu_quran_ayat_id.json",
+  "record_count": 257,
+  "sha256": "92155b2f8a157e85bac1d3baf36d404c2bf8696d9c71fa0bc41363fb76f5137b",
+  "language": "id",
+  "provided_by": "project owner",
+  "provenance_status": "unverified",
+  "usage_note": "Do not label this snapshot as official Kemenag data until source metadata is verified."
+}
