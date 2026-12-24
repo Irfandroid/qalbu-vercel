@@ -364,7 +364,7 @@ Mengembalikan status proses dan status konfigurasi RAG.
 Request:
 
 ```json
-{"message":"Aku merasa hampa"}
+{"message":"Aku merasa hampa","history":[{"role":"user","content":"Aku cemas menghadapi ujian besok."}]}
 ```
 
 Response berupa Server-Sent Events dengan event `response`, `crisis`, `error`, dan `done`.
