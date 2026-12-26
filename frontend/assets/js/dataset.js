@@ -14,6 +14,7 @@ const requestReference = document.querySelector("#request-reference");
 const requestReason = document.querySelector("#request-reason");
 const requestStatus = document.querySelector("#request-status");
 const requestOutput = document.querySelector("#request-output");
+const requestOutputLabel = document.querySelector("#request-output-label");
 
 let catalog = null;
 
@@ -178,6 +179,7 @@ function validateRequest(reference, reason) {
 function copyRequest(text) {
   requestOutput.value = text;
   requestOutput.hidden = false;
+  if (requestOutputLabel) requestOutputLabel.hidden = false;
   requestStatus.className = "request-status";
 
   if (

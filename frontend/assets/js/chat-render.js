@@ -35,7 +35,7 @@ function avatar() {
 function verseRange(reference) {
   return reference.ayah_start === reference.ayah_end
     ? "Ayat " + reference.ayah_start
-    : "Ayat " + reference.ayah_start + "–" + reference.ayah_end;
+    : "Ayat " + reference.ayah_start + "-" + reference.ayah_end;
 }
 
 function buildReference(reference) {
@@ -55,7 +55,7 @@ function buildEvidence(source) {
     source.surah_number +
       ":" +
       source.ayah_start +
-      (source.ayah_end !== source.ayah_start ? "–" + source.ayah_end : ""),
+      (source.ayah_end !== source.ayah_start ? "-" + source.ayah_end : ""),
   );
   head.append(name, ayah);
 
@@ -144,7 +144,7 @@ export function createChatRenderer({ result, conversation, onRetry }) {
   function addUser(text) {
     const item = buildMessageRow("user");
     const bubble = element("div", "bubble");
-    bubble.append(element("p", "", text), element("small", "meta", "KAMU"));
+    bubble.append(element("p", "", text), element("small", "meta", "Refleksimu"));
     item.append(bubble);
     result.before(item);
     scrollToLatest();
@@ -206,7 +206,7 @@ export function createChatRenderer({ result, conversation, onRetry }) {
       element(
         "small",
         "meta",
-        isFallback ? "QALBU · SUMBER SAJA" : "QALBU · SUMBER TERSEDIA DI ATAS",
+        isFallback ? "Qalbu · sumber saja" : "Qalbu · sumber tersedia di atas",
       ),
     );
     item.append(avatar(), bubble);

@@ -12,6 +12,7 @@ const EMPTY_RESULT_MESSAGE = "Refleksi belum tersedia. Coba lagi.";
 const MAX_CHARS = 500;
 const MAX_HISTORY_MESSAGES = 6;
 const MAX_HISTORY_CHARS = 600;
+const DRAFT_KEY = "qalbu.reflection-draft.v1";
 
 const form = document.querySelector("#chat-form");
 const message = document.querySelector("#message");
@@ -81,6 +82,11 @@ function handleStreamEvent(event, data, markSettled) {
 async function submit(value) {
   const text = (value || message.value).trim();
   if (!text) return;
+  try {
+    sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // Draft handoff is optional.
+  }
 
   let settled = false;
   const markSettled = () => {
@@ -155,6 +161,13 @@ document.querySelectorAll(".suggestion").forEach((button) => {
     message.focus();
   });
 });
+
+try {
+  const draft = sessionStorage.getItem(DRAFT_KEY);
+  if (draft) message.value = draft;
+} catch {
+  // Draft handoff is optional; the composer still works without storage.
+}
 
 resizeComposer();
 updateComposerState();

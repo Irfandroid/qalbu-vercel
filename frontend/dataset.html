@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173A31">
+  <meta name="theme-color" content="#183D32">
+  <meta name="google" content="notranslate">
   <title>Dataset Quran · Qalbu</title>
   <link rel="icon" href="/assets/logo-64.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/logo-180.png">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/dataset.css">
+  <script type="module" src="/assets/js/theme.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Lewati ke katalog</a>
@@ -16,8 +18,42 @@
     <nav class="topbar" aria-label="Navigasi utama"><a class="brand" href="/"><img class="mark" src="/assets/logo-64.png" alt="" width="34" height="34">Qalbu</a><a class="back" href="/">Kembali ke ruang refleksi</a></nav>
     <header class="hero"><p class="eyebrow">Inventaris sumber</p><h1>Ayat yang menjadi ruang kerja Qalbu.</h1><p>Daftar ini memuat referensi ayat yang tersedia di corpus aktif. Teks Arab, terjemahan, dan tafsir tetap diambil di server dari sumber Kemenag saat dipakai untuk retrieval.</p></header>
     <section class="stats" id="stats" aria-label="Ringkasan dataset"><div class="stat"><strong>…</strong><span>Parent ayat</span></div><div class="stat"><strong>…</strong><span>Child chunk</span></div><div class="stat"><strong>…</strong><span>Subset refleksi</span></div></section>
-    <section class="catalog" aria-labelledby="catalog-title"><h2 id="catalog-title" class="sr-only">Daftar ayat</h2><div class="toolbar"><div class="field"><label for="search">Cari surah atau nomor ayat</label><input id="search" type="search" placeholder="Contoh: 39:53 atau Az-Zumar"></div><div class="field"><label for="category">Filter kategori</label><select id="category"><option value="">Semua kategori</option></select></div><p class="match-count" id="match-count" aria-live="polite">Memuat katalog…</p></div><p class="source-note" id="source-note"></p><div id="results" aria-live="polite"></div></section>
-    <section class="request-card" id="request-dataset" aria-labelledby="request-title"><p class="eyebrow">Permintaan manual</p><h2 id="request-title">Request tambah dataset</h2><p class="request-copy">Tulis ayat atau surat yang ingin ditambahkan, lalu jelaskan alasannya. Qalbu akan membuat teks request untuk kamu salin dan kirimkan.</p><form class="request-form" id="request-form"><div class="field"><label for="request-reference">Ayat atau surat</label><textarea id="request-reference" name="reference" maxlength="300" required placeholder="Contoh: 2:255, Al-Baqarah, atau QS. Yasin"></textarea><small class="field-hint">Bisa isi beberapa ayat atau surat.</small></div><div class="field"><label for="request-reason">Alasan atau topik</label><textarea id="request-reason" name="reason" maxlength="500" required placeholder="Contoh: Ayat tentang ketenangan hati"></textarea></div><button class="request-action" type="submit">Salin Request</button><p class="request-status" id="request-status" role="status" aria-live="polite"></p><textarea class="request-output" id="request-output" aria-label="Teks request dataset yang dapat disalin" readonly hidden></textarea></form></section>
+    <section class="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title" class="sr-only">Daftar ayat</h2>
+      <div class="toolbar">
+        <div class="field">
+          <label for="search">Cari surah atau nomor ayat</label>
+          <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="Contoh: 39:53 atau Az-Zumar">
+        </div>
+        <div class="field">
+          <label for="category">Filter kategori</label>
+          <select id="category"><option value="">Semua kategori</option></select>
+        </div>
+        <p class="match-count" id="match-count" aria-live="polite">Memuat katalog…</p>
+      </div>
+      <p class="source-note" id="source-note"></p>
+      <div id="results" aria-live="polite"></div>
+    </section>
+    <section class="request-card" id="request-dataset" aria-labelledby="request-title">
+      <p class="eyebrow">Permintaan manual</p>
+      <h2 id="request-title">Request tambah dataset</h2>
+      <p class="request-copy">Tulis ayat atau surat yang ingin ditambahkan, lalu jelaskan alasannya. Qalbu akan membuat teks request untuk kamu salin dan kirimkan.</p>
+      <form class="request-form" id="request-form">
+        <div class="field">
+          <label for="request-reference">Ayat atau surat</label>
+          <textarea id="request-reference" name="reference" maxlength="300" inputmode="text" autocapitalize="sentences" required placeholder="Contoh: 2:255, Al-Baqarah, atau QS. Yasin"></textarea>
+          <small class="field-hint">Bisa isi beberapa ayat atau surat.</small>
+        </div>
+        <div class="field">
+          <label for="request-reason">Alasan atau topik</label>
+          <textarea id="request-reason" name="reason" maxlength="500" inputmode="text" autocapitalize="sentences" required placeholder="Contoh: Ayat tentang ketenangan hati"></textarea>
+        </div>
+        <button class="request-action" type="submit">Salin Request</button>
+        <p class="request-status" id="request-status" role="status" aria-live="polite"></p>
+        <label class="field-label" id="request-output-label" for="request-output" hidden>Teks request</label>
+        <textarea class="request-output" id="request-output" aria-label="Teks request dataset yang dapat disalin" readonly hidden></textarea>
+      </form>
+    </section>
     <p class="foot">Sumber: Quran Kemenag API · LPMQ Kementerian Agama RI. Katalog ini hanya menampilkan metadata referensi; bukan salinan teks lengkap.</p>
   </main>
   <script type="module" src="/assets/js/dataset.js"></script>

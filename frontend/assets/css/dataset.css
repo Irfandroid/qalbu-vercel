@@ -53,11 +53,11 @@
 
 .eyebrow {
   margin: 0 0 0.55rem;
-  color: var(--moss);
-  font-family: ui-monospace, monospace;
+  color: var(--tertiary);
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.2px;
 }
 
 .hero {
@@ -65,13 +65,13 @@
 }
 
 .hero h1 {
-  max-width: 13ch;
+  max-width: 15ch;
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.35rem, 6vw, 4.8rem);
-  font-weight: 400;
-  letter-spacing: -0.055em;
-  line-height: 0.98;
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 5.5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
 }
 
 .hero p {
@@ -86,19 +86,23 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   margin: 2rem 0;
-  background: var(--line);
-  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--outline-variant);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
 }
 
 .stat {
   padding: 1rem;
-  background: var(--paper);
+  background: var(--surface-lowest);
 }
 
 .stat strong {
   display: block;
-  font-size: 1.45rem;
-  letter-spacing: -0.04em;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 .stat span {
@@ -109,7 +113,7 @@
 }
 
 .catalog {
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--outline-variant);
 }
 
 .toolbar {
@@ -143,7 +147,7 @@
   color: var(--ink);
   padding: 0 0.7rem;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 .field input:focus-visible,
@@ -164,7 +168,7 @@
   padding: 0.75rem 0.85rem;
   border-left: 3px solid var(--moss);
   background: var(--mist);
-  color: #30483f;
+  color: var(--text);
   font-size: 0.8125rem;
 }
 
@@ -225,7 +229,7 @@
 }
 
 .subset {
-  border-color: #9eb391;
+  border-color: var(--sage-green);
   background: var(--mist);
 }
 
@@ -247,8 +251,8 @@
 .retry {
   margin-top: 0.75rem;
   min-height: 44px;
-  border: 1px solid #be857e;
-  border-radius: 9px;
+  border: 1px solid var(--error);
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--alert);
   padding: 0.35rem 0.7rem;
@@ -259,7 +263,7 @@
 }
 
 .retry:hover {
-  background: #f7ece9;
+  background: var(--error-soft);
 }
 
 .foot {
@@ -308,9 +312,10 @@
 
 .request-card {
   margin-top: 2rem;
-  padding: 1.2rem 1.1rem;
-  border: 1px solid var(--line);
-  background: var(--paper);
+  padding: 1.5rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-xl);
+  background: var(--surface-lowest);
 }
 
 .request-card h2 {
@@ -346,7 +351,7 @@
   color: var(--ink);
   padding: 0.65rem 0.7rem;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 1rem;
   resize: vertical;
 }
 
@@ -364,9 +369,9 @@
   justify-self: start;
   min-height: 44px;
   border: 1px solid var(--moss);
-  border-radius: 9px;
+  border-radius: var(--radius-md);
   background: var(--moss);
-  color: #fffdf8;
+  color: var(--on-primary);
   padding: 0.45rem 0.8rem;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -390,12 +395,12 @@
   width: 100%;
   min-height: 150px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #f8f7f1;
+  border-radius: var(--radius-md);
+  background: var(--surface-low);
   color: var(--ink);
   padding: 0.7rem;
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: 1rem;
   line-height: 1.6;
   resize: vertical;
 }
