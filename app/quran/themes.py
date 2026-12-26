@@ -21,6 +21,8 @@ THEMES: dict[str, dict[str, list[str]]] = {
             "kehilangan arah",
             "tidak bermakna",
             "tak bermakna",
+            "sia sia",
+            "percuma",
         ],
         "retrieval_terms": [
             "tujuan penciptaan manusia",
@@ -34,7 +36,16 @@ THEMES: dict[str, dict[str, list[str]]] = {
         "retrieval_terms": ["jangan berputus asa", "rahmat Allah", "harapan"],
     },
     "kesedihan": {
-        "keywords": ["sedih", "duka", "kehilangan", "menangis", "gagal"],
+        "keywords": [
+            "sedih",
+            "duka",
+            "kehilangan",
+            "menangis",
+            "gagal",
+            "terpuruk",
+            "benci semuanya",
+            "semua orang jahat",
+        ],
         "retrieval_terms": ["mengadukan kesedihan kepada Allah", "sabar", "harapan"],
     },
     "stres_beban": {
@@ -104,11 +115,19 @@ THEMES: dict[str, dict[str, list[str]]] = {
         "retrieval_terms": ["kesulitan", "kemudahan", "istirahat"],
     },
     "ketidakpastian": {
-        "keywords": ["tidak pasti", "bingung", "ragu", "tidak tahu arah"],
+        "keywords": [
+            "tidak pasti",
+            "bingung",
+            "ragu",
+            "tidak tahu arah",
+            "harusnya tidak begini",
+            "harus kemana",
+            "semuanya jadi begini",
+        ],
         "retrieval_terms": ["tawakal", "petunjuk", "Allah mencukupi"],
     },
     "kesulitan": {
-        "keywords": ["kesulitan", "cobaan", "musibah", "masalah berat"],
+        "keywords": ["kesulitan", "cobaan", "musibah", "masalah berat", "kacau"],
         "retrieval_terms": ["sabar", "ujian", "kemudahan setelah kesulitan"],
     },
     "tekanan_finansial_karier": {
@@ -120,7 +139,18 @@ THEMES: dict[str, dict[str, list[str]]] = {
         "retrieval_terms": ["kedekatan Allah", "dukungan manusia", "persaudaraan"],
     },
     "penolakan": {
-        "keywords": ["ditolak", "penolakan", "tidak diterima", "tidak diinginkan"],
+        "keywords": [
+            "ditolak",
+            "penolakan",
+            "tidak diterima",
+            "tidak diinginkan",
+            "ngebully",
+            "dibully",
+            "dibenci",
+            "membenciku",
+            "benci aku",
+            "orang lain begitu",
+        ],
         "retrieval_terms": ["rahmat Allah", "kemuliaan manusia", "harapan"],
     },
     "konflik": {
@@ -132,7 +162,15 @@ THEMES: dict[str, dict[str, list[str]]] = {
         "retrieval_terms": ["kesedihan", "sabar", "harapan"],
     },
     "duka": {
-        "keywords": ["berduka", "duka", "kehilangan orang", "kematian"],
+        "keywords": [
+            "berduka",
+            "duka",
+            "kehilangan orang",
+            "kematian",
+            "ayah pergi",
+            "ibu pergi",
+            "ditinggal pergi",
+        ],
         "retrieval_terms": ["mengadukan kesedihan kepada Allah", "sabar", "harapan"],
     },
     "tujuan_hidup": {
@@ -140,11 +178,25 @@ THEMES: dict[str, dict[str, list[str]]] = {
         "retrieval_terms": ["tujuan penciptaan manusia", "ibadah", "makna hidup"],
     },
     "makna_hidup": {
-        "keywords": ["makna hidup", "hidup tidak bermakna", "arti hidup"],
+        "keywords": [
+            "makna hidup",
+            "hidup tidak bermakna",
+            "arti hidup",
+            "lahir begini",
+            "aku lahir",
+            "tidak lahir",
+        ],
         "retrieval_terms": ["tujuan penciptaan manusia", "ibadah", "mengingat Allah"],
     },
     "iman": {
-        "keywords": ["iman", "keimanan", "ragu kepada Allah", "jauh dari Allah"],
+        "keywords": [
+            "iman",
+            "keimanan",
+            "ragu kepada Allah",
+            "jauh dari Allah",
+            "tuhan tidak adil",
+            "tuhan jahat",
+        ],
         "retrieval_terms": ["petunjuk", "mengingat Allah", "keteguhan"],
     },
     "taubat": {
