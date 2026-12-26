@@ -37,8 +37,8 @@
 }
 
 .segment .icon {
-  width: 16px;
-  height: 16px;
+  width: var(--icon-size-inline);
+  height: var(--icon-size-inline);
 }
 
 .segment[aria-pressed="true"],
@@ -65,8 +65,8 @@
 }
 
 .transparency-item .icon {
-  width: 20px;
-  height: 20px;
+  width: var(--icon-size-control);
+  height: var(--icon-size-control);
   margin-top: 2px;
   flex: 0 0 auto;
   color: var(--primary);

@@ -69,7 +69,7 @@
       <div class="sidebar-footer">
         <div class="privacy-badge">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-lock"></use></svg>
-          <span>Tersimpan lokal di browser</span>
+          <span>Riwayat lokal di browser</span>
         </div>
         <a class="account-link" href="/pengaturan" aria-label="Akun dan pengaturan">
           <span class="account-avatar" data-account-initials>Q</span>
@@ -90,7 +90,7 @@
         <div class="mobile-topbar-actions">
           <span class="privacy-chip">
             <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-lock"></use></svg>
-            <span>Privat</span>
+            <span>Riwayat lokal</span>
           </span>
           <button class="icon-btn" id="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Buka navigasi">
             <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-menu"></use></svg>
@@ -102,8 +102,8 @@
         <div class="main-inner">
           <header class="page-header">
             <p class="eyebrow"><time id="today-label"></time></p>
-            <h1 class="display">Assalamu'alaikum<span data-greeting-name></span>. Apa yang sedang hatimu rasakan?</h1>
-            <p class="body-lg muted max-prose">Tuliskan kegelisahan, pertanyaan, atau syukurmu dengan tenang. Qalbu membantumu menemukan ayat Al-Qur'an dan tafsir tepercaya untuk direnungkan bersama.</p>
+            <h1 class="display">Apa yang sedang terasa berat hari ini?</h1>
+            <p class="body-lg muted max-prose"><span>Assalamu'alaikum<span data-greeting-name></span>. </span>Tuliskan kegelisahan, pertanyaan, atau syukurmu dengan tenang. Qalbu membantumu menemukan ayat Al-Qur'an dan tafsir beserta status sumbernya untuk direnungkan bersama.</p>
           </header>
 
           <section class="card card-pad stack-md" aria-labelledby="reflect-title">
@@ -114,7 +114,7 @@
               <div class="row muted">
                 <span id="char-count" class="label-sm tabular">0 / 500 karakter</span>
                 <span aria-hidden="true">•</span>
-                <span class="label-sm">Privat &amp; hanya di perangkatmu</span>
+                <span class="label-sm">Riwayat lokal &middot; teks diproses server</span>
               </div>
               <a id="start-reflection-btn" class="btn btn-primary" href="/chat?new=1">
                 <span>Mulai Refleksi</span>
@@ -126,33 +126,20 @@
           <section class="stack-sm" aria-labelledby="prompt-title">
             <h2 class="label-md muted" id="prompt-title">Atau mulai dari salah satu perasaan ini:</h2>
             <div class="chip-row">
-              <button class="chip prompt-chip" type="button" data-prompt="Aku sedang cemas tentang masa depan.">Aku sedang cemas tentang masa depan.</button>
-              <button class="chip prompt-chip" type="button" data-prompt="Aku merasa usahaku tidak menghasilkan apa-apa.">Aku merasa usahaku tidak menghasilkan apa-apa.</button>
-              <button class="chip prompt-chip" type="button" data-prompt="Aku merasa kehilangan arah.">Aku merasa kehilangan arah.</button>
-              <button class="chip prompt-chip" type="button" data-prompt="Aku sedang menghadapi keputusan sulit.">Aku sedang menghadapi keputusan sulit.</button>
-              <button class="chip prompt-chip" type="button" data-prompt="Aku merasa lelah dengan keadaan.">Aku merasa lelah dengan keadaan.</button>
+              <button class="chip prompt-chip" type="button" data-prompt="Aku sedang cemas tentang masa depan">Aku sedang cemas tentang masa depan</button>
+              <button class="chip prompt-chip" type="button" data-prompt="Aku merasa usahaku tidak menghasilkan apa-apa">Aku merasa usahaku tidak menghasilkan apa-apa</button>
+              <button class="chip prompt-chip" type="button" data-prompt="Aku merasa kehilangan arah">Aku merasa kehilangan arah</button>
+              <button class="chip prompt-chip" type="button" data-prompt="Aku sedang menghadapi keputusan sulit">Aku sedang menghadapi keputusan sulit</button>
+              <button class="chip prompt-chip" type="button" data-prompt="Aku merasa lelah dengan keadaan">Aku merasa lelah dengan keadaan</button>
             </div>
           </section>
 
-          <section class="home-grid" aria-label="Ayat hari ini dan renungan">
-            <article class="card daily-card" id="daily-verse" aria-labelledby="daily-verse-title" aria-live="polite">
-              <header class="daily-head">
-                <div class="daily-label"><h2 id="daily-verse-title">Ayat Hari Ini</h2></div>
-              </header>
-              <p class="daily-state">Memuat ayat…</p>
-            </article>
-
-            <article class="card card-pad card-inset stack-md">
-              <div class="stack-sm">
-                <h2 class="headline-sm">Jeda Sejenak</h2>
-                <p class="body-md muted">Kemudahan tidak selalu datang setelah kesulitan selesai; sering kali ia hadir membersamai proses kita bertahan hari demi hari.</p>
-              </div>
-              <div class="row row-start divider-top">
-                <svg class="icon muted" aria-hidden="true"><use href="/assets/icons.svg#i-spa"></use></svg>
-                <p class="body-sm muted">Qalbu adalah teman refleksi, bukan otoritas agama atau pengganti profesional kesehatan mental.</p>
-              </div>
-            </article>
-          </section>
+          <article class="card daily-card" id="daily-verse" aria-labelledby="daily-verse-title" aria-live="polite">
+            <header class="daily-head">
+              <div class="daily-label"><h2 id="daily-verse-title">Ayat Hari Ini</h2></div>
+            </header>
+            <p class="daily-state">Memuat ayat…</p>
+          </article>
 
           <p class="body-sm muted text-center">Qalbu adalah teman refleksi berbasis Al-Qur'an, bukan otoritas agama atau pengganti profesional kesehatan mental.</p>
           <p class="body-sm muted text-center">

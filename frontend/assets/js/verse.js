@@ -78,6 +78,15 @@ function copyVerse(data) {
     .catch(() => announce("Ayat belum dapat disalin. Coba lagi."));
 }
 
+function isOfficialKemenag(data) {
+  const status = (data.source_status || "").toLowerCase();
+  return (
+    (status.includes("kemenag") || status.includes("kementerian agama")) &&
+    !status.includes("bukan") &&
+    !status.includes("komunitas")
+  );
+}
+
 function render(data) {
   title.textContent =
     "QS. " + data.surah_name + ": " + data.ayah_start;
@@ -111,14 +120,21 @@ function render(data) {
     arabicWrap.append(element("p", "body-md muted", "Teks Arab belum tersedia pada sumber ini."));
   }
 
+  const official = isOfficialKemenag(data);
   const translationSection = element("section", "verse-section");
   translationSection.append(
-    element("h3", "", "Terjemahan Indonesia (Kemenag RI)"),
+    element(
+      "h3",
+      "",
+      official ? "Terjemahan Indonesia (Kemenag RI)" : "Terjemahan Indonesia",
+    ),
     element("p", "", data.translation || "Terjemahan belum tersedia pada sumber ini."),
   );
 
   const tafsirSection = element("section", "verse-section");
-  tafsirSection.append(element("h3", "", "Tafsir Ringkas Kemenag RI"));
+  tafsirSection.append(
+    element("h3", "", official ? "Tafsir Ringkas Kemenag RI" : "Tafsir sumber"),
+  );
   tafsirSection.append(
     element(
       "p",
@@ -129,7 +145,10 @@ function render(data) {
 
   const foot = element("footer", "verse-foot");
   const source = element("p", "verse-source");
-  source.append(icon("i-verified"), element("span", "", data.source_status || "Status sumber belum tersedia."));
+  source.append(
+    icon(official ? "i-verified" : "i-info"),
+    element("span", "", data.source_status || "Status sumber belum tersedia."),
+  );
 
   const actions = element("div", "verse-actions");
   const copyButton = element("button", "btn btn-secondary btn-sm", "Salin Ayat");

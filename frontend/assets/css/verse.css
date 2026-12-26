@@ -126,8 +126,8 @@
 }
 
 .verse-source .icon {
-  width: 18px;
-  height: 18px;
+  width: var(--icon-size-control);
+  height: var(--icon-size-control);
   margin-top: 1px;
   flex: 0 0 auto;
   color: var(--primary);

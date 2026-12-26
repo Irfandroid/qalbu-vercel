@@ -130,8 +130,8 @@
 }
 
 .daily-link .icon {
-  width: 16px;
-  height: 16px;
+  width: var(--icon-size-inline);
+  height: var(--icon-size-inline);
 }
 
 .daily-state {
