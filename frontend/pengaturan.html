@@ -124,7 +124,7 @@
             <div class="row-between settings-theme-row">
               <div class="stack-sm">
                 <p class="body-md">Mode Tampilan</p>
-                <p class="body-sm muted">Pilih suasana terang (Warm Ivory) atau gelap yang nyaman di malam hari.</p>
+                <p class="body-sm muted">Pilih suasana terang atau gelap yang nyaman di malam hari.</p>
               </div>
               <div class="segmented" role="group" aria-label="Mode tampilan">
                 <button class="segment" id="theme-light-btn" type="button" aria-pressed="true">
@@ -139,21 +139,42 @@
             </div>
           </section>
 
-          <section class="card card-pad stack-md" aria-labelledby="privacy-title">
-            <h2 class="title-md" id="privacy-title">Privasi &amp; Transparansi Sumber</h2>
+          <section class="card card-pad stack-md" id="batasan" aria-labelledby="privacy-title">
+            <h2 class="title-md" id="privacy-title">Disclaimer, Privasi &amp; Sumber</h2>
             <div class="transparency-list">
               <div class="transparency-item">
                 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-book"></use></svg>
                 <div>
-                  <h3>Referensi Al-Qur'an dan tafsir</h3>
-                  <p>Setiap ayat, terjemahan, dan tafsir membawa status sumber masing-masing. Sumber resmi dapat diperiksa di evidence atau katalog dataset.</p>
+                  <h3>Bukan fatwa atau otoritas agama</h3>
+                  <p>Qalbu bukan otoritas agama dan tidak mengeluarkan fatwa. Ayat, terjemahan, dan tafsir ditampilkan dari corpus beserta status sumbernya. Untuk keputusan agama atau hukum, periksa sumber resmi dan tanyakan kepada ahli yang kredibel.</p>
                 </div>
               </div>
               <div class="transparency-item">
-                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-shield"></use></svg>
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-heart"></use></svg>
                 <div>
-                  <h3>Penyimpanan Lokal Browser</h3>
-                  <p>Riwayat refleksimu disimpan di penyimpanan lokal browser perangkat ini. Qalbu tidak mengunggah riwayat tersebut sebagai arsip publik.</p>
+                  <h3>Bukan layanan kesehatan mental atau krisis</h3>
+                  <p>Qalbu bukan diagnosis, terapi, atau layanan darurat. Tidak ada tenaga profesional yang memantau percakapan. Jika ada bahaya segera, hubungi layanan darurat setempat atau orang yang kamu percaya.</p>
+                </div>
+              </div>
+              <div class="transparency-item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-info"></use></svg>
+                <div>
+                  <h3>Refleksi AI dapat keliru</h3>
+                  <p>Teks refleksi dibuat oleh model AI dan dapat salah, tidak lengkap, atau tidak relevan. Jangan jadikan satu-satunya dasar untuk keputusan penting.</p>
+                </div>
+              </div>
+              <div class="transparency-item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-lock"></use></svg>
+                <div>
+                  <h3>Riwayat lokal, teks diproses server</h3>
+                  <p>Riwayat refleksi disimpan di penyimpanan lokal browser ini dan dapat dihapus kapan saja. Teks refleksi dan potongan riwayat yang kamu kirim diproses di server Qalbu dan penyedia AI yang dikonfigurasi pengelola layanan, sesuai kebijakan penyedia tersebut. Jangan masukkan data pribadi sensitif seperti NIK, data kesehatan, data keuangan, atau kata sandi.</p>
+                </div>
+              </div>
+              <div class="transparency-item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-verified"></use></svg>
+                <div>
+                  <h3>Referensi Al-Qur'an dan tafsir</h3>
+                  <p>Setiap ayat, terjemahan, dan tafsir membawa status sumber masing-masing. Sumber resmi dapat diperiksa di evidence atau katalog dataset.</p>
                 </div>
               </div>
             </div>
@@ -177,9 +198,10 @@
             </div>
           </section>
 
-          <p class="body-sm muted text-center">
-            <a href="/dataset">Katalog sumber</a> ·
-            <a href="/dataset#request-dataset">Request tambah ayat/surat</a>
+          <p class="footer-links body-sm">
+            <a href="/dataset">Katalog sumber</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/dataset#request-dataset">Minta tambah ayat atau surat</a>
           </p>
         </div>
       </main>

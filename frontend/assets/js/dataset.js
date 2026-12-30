@@ -131,7 +131,7 @@ function today() {
 
 function buildRequest() {
   return (
-    "Request Tambah Dataset Qalbu\n\n" +
+    "Permintaan Tambah Dataset Qalbu\n\n" +
     "Referensi:\n" +
     requestReference.value.trim() +
     "\n\nAlasan:\n" +
@@ -164,7 +164,7 @@ function validateRequest(reference, reason) {
   }
   if (!reason) {
     showRequestError(
-      "Isi alasan atau topik request terlebih dahulu.",
+      "Isi alasan atau topik permintaan terlebih dahulu.",
       requestReason,
     );
     return false;
@@ -194,7 +194,7 @@ function copyRequest(text) {
     .writeText(text)
     .then(() => {
       requestStatus.textContent =
-        "Request tersalin. Kirim teks ini untuk ditambahkan manual.";
+        "Permintaan tersalin. Kirim teks ini untuk ditambahkan manual.";
     })
     .catch(showClipboardFallback);
 }

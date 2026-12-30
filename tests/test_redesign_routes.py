@@ -59,3 +59,55 @@ def test_redline_copy_and_dataset_style_regressions_are_absent() -> None:
     assert "Rujukan Kemenag RI" not in chat
     assert "Referensi Kemenag RI" not in chat
     assert "font-weight: 700" not in dataset_css
+
+
+def test_disclaimer_copy_is_present_and_accurate() -> None:
+    index = Path("frontend/index.html").read_text(encoding="utf-8")
+    chat = Path("frontend/chat.html").read_text(encoding="utf-8")
+    settings = Path("frontend/pengaturan.html").read_text(encoding="utf-8")
+    masuk = Path("frontend/masuk.html").read_text(encoding="utf-8")
+    riwayat = Path("frontend/riwayat.html").read_text(encoding="utf-8")
+
+    assert 'id="home-disclaimer-title"' in index
+    assert "/pengaturan#batasan" in index
+    assert "Qalbu bukan fatwa, terapi, atau layanan krisis." in index
+    assert "Jangan kirim data pribadi sensitif." in index
+    assert 'id="batasan"' in settings
+    assert "Bukan fatwa atau otoritas agama" in settings
+    assert "Bukan layanan kesehatan mental atau krisis" in settings
+    assert "Refleksi AI dapat keliru" in settings
+    assert "Jangan masukkan data pribadi sensitif" in settings
+    assert "/pengaturan#batasan" in chat
+    assert "mode cloud" not in chat
+    assert "pada free tier" not in chat
+    assert "bukan diunggah" not in masuk
+    assert "hanya tersimpan di browser" not in riwayat
+
+
+def test_polish_copy_provenance_and_interaction_regressions() -> None:
+    index = Path("frontend/index.html").read_text(encoding="utf-8")
+    chat = Path("frontend/chat.html").read_text(encoding="utf-8")
+    ayat = Path("frontend/ayat.html").read_text(encoding="utf-8")
+    dataset = Path("frontend/dataset.html").read_text(encoding="utf-8")
+    masuk = Path("frontend/masuk.html").read_text(encoding="utf-8")
+    chat_js = Path("frontend/assets/js/chat.js").read_text(encoding="utf-8")
+    disclaimer_js = Path("frontend/assets/js/disclaimer.js").read_text(
+        encoding="utf-8"
+    )
+    verse_js = Path("frontend/assets/js/verse.js").read_text(encoding="utf-8")
+
+    assert "Lajnah Pentashihan" not in ayat
+    assert "Sumber: Quran Kemenag API" not in dataset
+    assert "Kemenag RI" not in masuk
+    assert "Request tambah" not in index
+    assert 'class="footer-links body-sm"' in index
+    assert "Salin Permintaan" in dataset
+    assert "Request tambah" not in dataset
+    assert 'id="results" aria-live=' not in dataset
+    assert "session-source-pill" not in chat
+    assert 'aria-hidden="true" inert' in chat
+    assert 'id="char-count" aria-live=' not in chat
+    assert "event.isComposing" in chat_js
+    assert ".bubble.crisis" in chat_js
+    assert "detail.inert = !open" in disclaimer_js
+    assert "ayahRange" in verse_js

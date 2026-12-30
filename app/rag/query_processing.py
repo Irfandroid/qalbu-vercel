@@ -27,6 +27,10 @@ _EMOTIONAL_TERMS = (
     "kehampaan",
     "kehilangan arah",
     "capek hidup",
+    "capek",
+    "lelah",
+    "menyerah",
+    "putus asa",
     "menderita",
     "yatim",
     "kdrt",
@@ -185,7 +189,10 @@ def understand_query(query: str) -> QueryUnderstanding:
     themes = [
         theme
         for theme, definition in THEMES.items()
-        if any(keyword in normalized for keyword in definition["keywords"])
+        if any(
+            re.search(rf"\b{re.escape(keyword)}\w*", normalized)
+            for keyword in definition["keywords"]
+        )
     ]
     hints = list(
         dict.fromkeys(

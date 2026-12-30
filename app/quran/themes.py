@@ -41,6 +41,7 @@ THEMES: dict[str, dict[str, list[str]]] = {
             "duka",
             "kehilangan",
             "menangis",
+            "nangis",
             "gagal",
             "terpuruk",
             "benci semuanya",
@@ -49,7 +50,17 @@ THEMES: dict[str, dict[str, list[str]]] = {
         "retrieval_terms": ["mengadukan kesedihan kepada Allah", "sabar", "harapan"],
     },
     "stres_beban": {
-        "keywords": ["beban", "berat", "lelah", "burnout", "tidak sanggup"],
+        "keywords": [
+            "beban",
+            "berat",
+            "lelah",
+            "burnout",
+            "tidak sanggup",
+            "gak sanggup",
+            "ga sanggup",
+            "nggak sanggup",
+            "enggak sanggup",
+        ],
         "retrieval_terms": ["beban sesuai kemampuan", "kesulitan", "pertolongan"],
     },
     "rendah_diri": {
@@ -67,7 +78,7 @@ THEMES: dict[str, dict[str, list[str]]] = {
         "retrieval_terms": ["mengingat Allah", "bersyukur", "karunia"],
     },
     "pengampunan": {
-        "keywords": ["ampun", "dosa", "bersalah", "taubat"],
+        "keywords": ["ampun", "dosa", "bersalah", "taubat", "memaafkan", "maafkan aku"],
         "retrieval_terms": ["ampunan", "rahmat Allah", "taubat"],
     },
     "hubungan_sosial": {
@@ -95,7 +106,14 @@ THEMES: dict[str, dict[str, list[str]]] = {
         "retrieval_terms": ["ujian", "keteguhan", "kemudahan setelah kesulitan"],
     },
     "harga_diri": {
-        "keywords": ["harga diri", "tidak berharga", "tidak berguna", "nilai diri"],
+        "keywords": [
+            "harga diri",
+            "benci diri",
+            "tidak berharga",
+            "tidak berguna",
+            "tidak berarti",
+            "nilai diri",
+        ],
         "retrieval_terms": ["kemuliaan manusia", "takwa", "nilai diri"],
     },
     "perbandingan": {
@@ -111,7 +129,7 @@ THEMES: dict[str, dict[str, list[str]]] = {
         "retrieval_terms": ["beban sesuai kemampuan", "kesulitan", "pertolongan"],
     },
     "burnout": {
-        "keywords": ["burnout", "kelelahan kerja", "habis tenaga", "jenuh"],
+        "keywords": ["burnout", "kelelahan kerja", "habis tenaga", "jenuh", "capek", "menyerah"],
         "retrieval_terms": ["kesulitan", "kemudahan", "istirahat"],
     },
     "ketidakpastian": {
@@ -158,7 +176,13 @@ THEMES: dict[str, dict[str, list[str]]] = {
         "retrieval_terms": ["persaudaraan", "berbuat adil", "berdamai"],
     },
     "patah_hati": {
-        "keywords": ["patah hati", "putus cinta", "hubungan berakhir", "sakit hati"],
+        "keywords": [
+            "patah hati",
+            "putus cinta",
+            "hubungan berakhir",
+            "sakit hati",
+            "selingkuh",
+        ],
         "retrieval_terms": ["kesedihan", "sabar", "harapan"],
     },
     "duka": {
@@ -167,6 +191,8 @@ THEMES: dict[str, dict[str, list[str]]] = {
             "duka",
             "kehilangan orang",
             "kematian",
+            "meninggal",
+            "wafat",
             "ayah pergi",
             "ibu pergi",
             "ditinggal pergi",
@@ -185,19 +211,52 @@ THEMES: dict[str, dict[str, list[str]]] = {
             "lahir begini",
             "aku lahir",
             "tidak lahir",
+            "untuk apa",
+            "buat apa",
         ],
         "retrieval_terms": ["tujuan penciptaan manusia", "ibadah", "mengingat Allah"],
     },
     "iman": {
         "keywords": [
-            "iman",
+            "imanku",
+            "iman aku",
+            "iman saya",
             "keimanan",
-            "ragu kepada Allah",
-            "jauh dari Allah",
+            "apa itu iman",
+            "tentang iman",
+            "soal iman",
+            "ragu kepada allah",
+            "jauh dari allah",
+            "allah jauh",
             "tuhan tidak adil",
             "tuhan jahat",
         ],
         "retrieval_terms": ["petunjuk", "mengingat Allah", "keteguhan"],
+    },
+    "waswas": {
+        "keywords": ["waswas", "bisikan", "bisikan jahat", "digoda", "godaan"],
+        "retrieval_terms": ["berlindung kepada Allah", "waswas", "godaan setan"],
+    },
+    "perlindungan_waswas": {
+        "keywords": [
+            "berlindung dari",
+            "perlindungan dari",
+            "gangguan setan",
+            "diganggu setan",
+            "lindungi aku",
+        ],
+        "retrieval_terms": ["berlindung kepada Allah", "doa perlindungan", "gangguan setan"],
+    },
+    "pemulihan": {
+        "keywords": [
+            "aku sakit",
+            "sedang sakit",
+            "ingin sembuh",
+            "berharap sembuh",
+            "sakit dan ingin sembuh",
+            "penyakit yang kuderita",
+        ],
+        "retrieval_terms": ["kesembuhan", "penyembuhan", "sabar"],
     },
     "taubat": {
         "keywords": ["taubat", "bertobat", "dosa", "ingin berubah"],

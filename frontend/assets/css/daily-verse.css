@@ -90,7 +90,7 @@
 }
 
 .daily-tafsir p {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   color: var(--text-muted);
   font-size: 14px;
   line-height: 23px;
@@ -108,9 +108,15 @@
 
 .daily-foot-meta {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.daily-status {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 16px;
 }
 
 .daily-link {

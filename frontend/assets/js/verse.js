@@ -30,6 +30,12 @@ function icon(id) {
   return svg;
 }
 
+function ayahRange(data) {
+  return data.ayah_end && data.ayah_end !== data.ayah_start
+    ? data.ayah_start + "-" + data.ayah_end
+    : String(data.ayah_start);
+}
+
 function announce(message) {
   if (!toast) return;
   toast.textContent = message;
@@ -59,7 +65,7 @@ function copyVerse(data) {
     " (" +
     data.surah_number +
     "): " +
-    data.ayah_start +
+    ayahRange(data) +
     "\n" +
     (data.arabic_text || "") +
     "\n\n\"" +
@@ -88,8 +94,8 @@ function isOfficialKemenag(data) {
 }
 
 function render(data) {
-  title.textContent =
-    "QS. " + data.surah_name + ": " + data.ayah_start;
+  const range = ayahRange(data);
+  title.textContent = "QS. " + data.surah_name + ": " + range;
   statusNode.hidden = true;
   card.replaceChildren();
 
@@ -100,14 +106,14 @@ function render(data) {
     element(
       "span",
       "",
-      "Surah ke-" + data.surah_number + " • Ayat " + data.ayah_start,
+      "Surah ke-" + data.surah_number + " • Ayat " + range,
     ),
   );
   heading.append(
     eyebrow,
-    element("h2", "", "QS. " + data.surah_name + ": " + data.ayah_start),
+    element("h2", "", "QS. " + data.surah_name + ": " + range),
   );
-  const ref = element("small", "", data.surah_number + ":" + data.ayah_start);
+  const ref = element("small", "", data.surah_number + ":" + range);
   head.append(heading, ref);
 
   const arabicWrap = element("div", "verse-arabic-wrap");
@@ -166,7 +172,7 @@ function render(data) {
         "Aku ingin merenungkan QS. " +
           data.surah_name +
           ": " +
-          data.ayah_start +
+          range +
           ". ",
       );
     } catch {

@@ -122,13 +122,13 @@
               <p class="match-count" id="match-count" aria-live="polite">Memuat katalog…</p>
             </div>
             <p class="source-note" id="source-note"></p>
-            <div id="results" aria-live="polite"></div>
+            <div id="results"></div>
           </section>
 
           <section class="request-card" id="request-dataset" aria-labelledby="request-title">
             <p class="eyebrow">Permintaan manual</p>
-            <h2 id="request-title">Request tambah dataset</h2>
-            <p class="request-copy">Tulis ayat atau surat yang ingin ditambahkan, lalu jelaskan alasannya. Qalbu akan membuat teks request untuk kamu salin dan kirimkan.</p>
+            <h2 id="request-title">Minta tambah ayat atau surat</h2>
+            <p class="request-copy">Tulis ayat atau surat yang ingin ditambahkan, lalu jelaskan alasannya. Qalbu akan membuat teks permintaan untuk kamu salin dan kirimkan.</p>
             <form class="request-form" id="request-form">
               <div class="field">
                 <label for="request-reference">Ayat atau surat</label>
@@ -139,14 +139,14 @@
                 <label for="request-reason">Alasan atau topik</label>
                 <textarea id="request-reason" name="reason" maxlength="500" inputmode="text" autocapitalize="sentences" required placeholder="Contoh: Ayat tentang ketenangan hati"></textarea>
               </div>
-              <button class="request-action" type="submit">Salin Request</button>
+              <button class="request-action" type="submit">Salin Permintaan</button>
               <p class="request-status" id="request-status" role="status" aria-live="polite"></p>
-              <label class="field-label" id="request-output-label" for="request-output" hidden>Teks request</label>
-              <textarea class="request-output" id="request-output" aria-label="Teks request dataset yang dapat disalin" readonly hidden></textarea>
+              <label class="field-label" id="request-output-label" for="request-output" hidden>Teks permintaan</label>
+              <textarea class="request-output" id="request-output" aria-label="Teks permintaan dataset yang dapat disalin" readonly hidden></textarea>
             </form>
           </section>
 
-          <p class="foot body-sm muted text-center">Sumber: Quran Kemenag API · LPMQ Kementerian Agama RI. Katalog ini menampilkan metadata referensi, bukan salinan teks lengkap.</p>
+          <p class="foot body-sm muted text-center">Katalog ini menampilkan metadata referensi dari corpus aktif, bukan salinan teks lengkap.</p>
         </div>
       </main>
 

@@ -82,11 +82,15 @@ function sourceLabel(data, detail) {
   return official ? "Terjemahan Kemenag RI" : "Terjemahan sumber";
 }
 
-function render(data, detail) {
+function resetCard() {
   state.className = "card daily-card";
   if (document.body.dataset.page === "ayat") {
     state.classList.add("daily-card-lg");
   }
+}
+
+function render(data, detail) {
+  resetCard();
   state.setAttribute("aria-busy", "false");
   state.replaceChildren();
 
@@ -118,18 +122,18 @@ function render(data, detail) {
   const meta = document.createElement("div");
   meta.className = "daily-foot-meta";
   const translationLabel = sourceLabel(data, detail);
-  const source = text("span", "label-sm muted", translationLabel);
   const sourceStatus =
     data.source_status || detail?.source_status || "Status sumber belum tersedia";
-  source.title = sourceStatus;
-  source.setAttribute("aria-label", translationLabel + ". " + sourceStatus);
-  meta.append(source);
+  meta.append(
+    text("span", "label-sm muted", translationLabel),
+    text("span", "daily-status", sourceStatus),
+  );
 
   const link = document.createElement("a");
   link.className = "daily-link";
   link.href = data.detail_url;
   link.append(
-    text("span", "", "Baca renungan"),
+    text("span", "", "Baca ayat dan tafsir"),
     icon("i-arrow-right"),
   );
   footer.append(meta, link);
@@ -149,7 +153,7 @@ function render(data, detail) {
 }
 
 function renderError() {
-  state.className = "card daily-card";
+  resetCard();
   state.setAttribute("aria-busy", "false");
   state.replaceChildren();
 
@@ -189,7 +193,7 @@ async function loadDetail(data) {
 
 async function load() {
   if (!state) return;
-  state.className = "card daily-card";
+  resetCard();
   state.setAttribute("aria-busy", "true");
   state.replaceChildren();
   const head = document.createElement("header");

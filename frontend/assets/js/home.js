@@ -1,6 +1,6 @@
 // Home reflection composer: date label, character count, prompt chips, and draft handoff.
 
-const MAX_CHARS = 500;
+const MAX_CHARS = 1500;
 const DRAFT_KEY = "qalbu.reflection-draft.v1";
 
 const input = document.querySelector("#reflection-input");

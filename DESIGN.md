@@ -73,8 +73,8 @@ are unchanged: `/api/v1/auth/*`, `/api/v1/chat` (SSE), and
 
 - `tokens.css`: self-hosted fonts, light/dark design tokens, base reset,
   keyboard focus, reduced motion, pointer cursors.
-- `app.css`: app shell, sidebar, mobile navigation, buttons, cards, chips,
-  fields, dialogs, toast, auth split layout.
+- `app.css`: app shell, sidebar, mobile navigation, shared disclaimer,
+  buttons, cards, chips, fields, dialogs, toast, auth split layout.
 - `chat.css`: conversation stream, evidence cards, composer, disclaimer.
 - `daily-verse.css`: daily verse card used by Beranda and Ayat Hari Ini.
 - `history.css`: Riwayat search and session cards.
@@ -130,12 +130,19 @@ and provenance from generated reflection. It is not a decorative card stack.
 - **No fabricated content.** Sample names such as "Nadia Putri" do not ship as
   real user data; signed-out surfaces use "Tamu", and server auth supplies the
   real name. No invented statistics, testimonials, or trust claims are shown.
+- **Source status is visible and runtime-derived.** Daily verse and evidence
+  render the status returned by the active corpus. Static Kemenag attribution
+  is not hardcoded on pages that can load another source.
 - **No dead controls.** Every button and link maps to a real route, form,
   dialog, toggle, copy action, or auth flow. If a server feature is disabled,
   the UI explains that state instead of faking success.
 - **Copy stays specific.** Prefer names such as "Mulai Refleksi", "Kirim
   refleksi", "Baca tafsir sumber", and "Hapus Semua Riwayat". Avoid generic AI
   marketing language.
+- **Disclaimer stays visible.** Home and chat name the limits before composing
+  or sending: not fatwa, therapy, or a crisis service; AI can be wrong; do not
+  send sensitive personal data. Settings holds the full disclosure at
+  `/pengaturan#batasan`.
 - **Icons are content-relevant.** The local SVG sprite uses navigation,
   source, privacy, copy, bookmark, send, and status glyphs that match their
   labels. Generic sparkle or magic icons are not used for feature claims.
@@ -271,7 +278,7 @@ Arabic is never below 26px in reading cards.
 | App shell / sidebar | Desktop fixed rail, mobile drawer | `<aside aria-label>`, `#sidebar-toggle` with `aria-expanded`/`aria-controls`, drawer traps `Tab`, `Escape` and backdrop close, focus returns to trigger |
 | Primary and secondary buttons | Native `<button>` or `<a href>` with real action | 44px minimum target, visible `:focus-visible`, disabled state, pointer cursor base layer |
 | Navigation | Desktop rail and mobile bottom nav | `aria-current="page"`, active marker not color-only, safe-area padding on fixed bottom nav, content reserves bar height |
-| Reflection textareas | Home, chat, dataset request | Visible `<label for>`, 16px input text, helper/error linked with `aria-describedby`, 500 character limit, inline validation |
+| Reflection textareas | Home, chat, dataset request | Visible `<label for>`, 16px input text, helper/error linked with `aria-describedby`, 1500 character limit (home/chat) and 500 (dataset request), inline validation |
 | Suggestion chips | Fill composer/textarea, never auto-submit | Native buttons, 44px target, text label is the accessible name |
 | Daily verse / evidence | Fetch, render Arabic RTL, translation, tafsir, source | `lang="ar" dir="rtl"`, loading state, error state with retry, source label only when provenance supports it |
 | Chat stream | SSE reflection, citations, errors, crisis | `role="log" aria-live="polite"`, loading note, error `role="alert"`, crisis `role="alert"`, focus moves to crisis heading |

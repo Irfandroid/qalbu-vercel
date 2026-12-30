@@ -31,6 +31,7 @@ class SafetyGuardrails:
         "ga sanggup": "tidak sanggup",
         "gak sanggup": "tidak sanggup",
         "nggak sanggup": "tidak sanggup",
+        "nyayat": "menyayat",
     }
     _immediate_patterns = (
         (
@@ -40,7 +41,8 @@ class SafetyGuardrails:
                 r"lebih baik aku tidak ada|menghilang selamanya|"
                 r"(?:aku|saya)\s+(?:akan|bakal|pasti|mungkin)\s+mati|"
                 r"(?:aku|saya)\s+tidak\s+(?:ingin|mau)\s+(?:lahir|dilahirkan)|"
-                r"tidak\s+(?:ingin|mau)\s+(?:lahir|dilahirkan)|"
+                r"(?:tidak|gak|nggak|enggak|ga)\s+"
+                r"(?:ingin|mau|pengen)\s+(?:lahir|dilahirkan|hidup(?:\s+lagi)?)|"
                 r"tidak\s+lahir\s+(?:di dunia|ke dunia)|"
                 r"harusnya\s+(?:aku|saya)\s+tidak\s+(?:lahir|ada))\b"
             ),

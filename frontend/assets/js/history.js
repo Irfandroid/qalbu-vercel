@@ -210,6 +210,9 @@ function restore(item, options = {}) {
   template.content
     .querySelectorAll(".skeleton")
     .forEach((node) => node.closest(".message-row")?.remove());
+  template.content
+    .querySelectorAll(".bubble.error .retry")
+    .forEach((node) => node.remove());
   stripUnsafeNodes(template.content);
   resultNode.before(template.content);
   item.referenceLabel = sessionReference();

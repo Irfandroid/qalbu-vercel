@@ -1,9 +1,9 @@
 from evaluation.reflection_routing_eval import evaluate_cases, load_cases
 
 
-def test_reflection_routing_seed_covers_the_22_queries() -> None:
+def test_reflection_routing_seed_covers_the_user_queries() -> None:
     cases = load_cases()
-    assert len(cases) == 22
+    assert len(cases) == 113
 
 
 def test_reflection_routing_seed_passes_offline() -> None:

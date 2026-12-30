@@ -106,13 +106,21 @@
             <p class="body-lg muted max-prose"><span>Assalamu'alaikum<span data-greeting-name></span>. </span>Tuliskan kegelisahan, pertanyaan, atau syukurmu dengan tenang. Qalbu membantumu menemukan ayat Al-Qur'an dan tafsir beserta status sumbernya untuk direnungkan bersama.</p>
           </header>
 
+          <section class="disclaimer disclaimer-inline" aria-labelledby="home-disclaimer-title">
+            <span class="disclaimer-rule" aria-hidden="true"></span>
+            <div class="disclaimer-copy">
+              <h2 class="disclaimer-title" id="home-disclaimer-title">Batasan Qalbu</h2>
+              <p class="disclaimer-summary">Qalbu bukan fatwa, terapi, atau layanan krisis. Refleksi AI dapat keliru dan tidak selalu lengkap. Jangan kirim data pribadi sensitif. <a href="/pengaturan#batasan">Baca disclaimer lengkap</a>.</p>
+            </div>
+          </section>
+
           <section class="card card-pad stack-md" aria-labelledby="reflect-title">
             <label class="field-label" id="reflect-title" for="reflection-input">Tuliskan refleksimu</label>
-            <textarea id="reflection-input" class="input" rows="4" maxlength="500" inputmode="text" autocapitalize="sentences" aria-describedby="reflection-error" placeholder="Ceritakan apa yang sedang kamu hadapi atau rasakan saat ini..."></textarea>
+            <textarea id="reflection-input" class="input" rows="4" maxlength="1500" inputmode="text" autocapitalize="sentences" aria-describedby="reflection-error" placeholder="Ceritakan apa yang sedang kamu hadapi atau rasakan saat ini..."></textarea>
             <p class="field-error" id="reflection-error" role="alert" hidden></p>
             <div class="row-between divider-top">
               <div class="row muted">
-                <span id="char-count" class="label-sm tabular">0 / 500 karakter</span>
+                <span id="char-count" class="label-sm tabular">0 / 1500 karakter</span>
                 <span aria-hidden="true">•</span>
                 <span class="label-sm">Riwayat lokal &middot; teks diproses server</span>
               </div>
@@ -141,10 +149,10 @@
             <p class="daily-state">Memuat ayat…</p>
           </article>
 
-          <p class="body-sm muted text-center">Qalbu adalah teman refleksi berbasis Al-Qur'an, bukan otoritas agama atau pengganti profesional kesehatan mental.</p>
-          <p class="body-sm muted text-center">
-            <a href="/dataset">Katalog sumber</a> ·
-            <a href="/dataset#request-dataset">Request tambah ayat/surat</a>
+          <p class="footer-links body-sm">
+            <a href="/dataset">Katalog sumber</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/dataset#request-dataset">Minta tambah ayat atau surat</a>
           </p>
         </div>
       </main>

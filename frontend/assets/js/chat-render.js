@@ -95,15 +95,17 @@ function buildSources(data) {
   const references = data.references || [];
   const evidence = data.evidence || [];
   const section = element("section", "references");
-  const why = element("details", "why-source");
-  why.append(
-    element("summary", "", "Mengapa sumber ini muncul?"),
-    element("p", "", WHY_SOURCE),
-  );
-  section.append(
-    element("div", "references-title", "Ayat dan tafsir untuk direnungkan"),
-    why,
-  );
+  if (references.length || evidence.length) {
+    const why = element("details", "why-source");
+    why.append(
+      element("summary", "", "Mengapa sumber ini muncul?"),
+      element("p", "", WHY_SOURCE),
+    );
+    section.append(
+      element("div", "references-title", "Ayat dan tafsir untuk direnungkan"),
+      why,
+    );
+  }
 
   if (!evidence.length) {
     for (const reference of references)
@@ -177,6 +179,7 @@ export function createChatRenderer({ result, conversation, onRetry }) {
   function renderResponse(data) {
     clearPending();
     const isFallback = FALLBACK_PATTERN.test(data.answer || "");
+    const isNoSource = data.mode === "no_source";
     const hasSources =
       (data.references || []).length > 0 ||
       (data.evidence || []).length > 0 ||
@@ -192,7 +195,7 @@ export function createChatRenderer({ result, conversation, onRetry }) {
       ),
       element("p", "reflection-text", data.answer || ""),
     );
-    if (!isFallback) {
+    if (!isFallback && !isNoSource) {
       bubble.append(
         element(
           "small",
@@ -206,7 +209,11 @@ export function createChatRenderer({ result, conversation, onRetry }) {
       element(
         "small",
         "meta",
-        isFallback ? "Qalbu · sumber saja" : "Qalbu · sumber tersedia di atas",
+        isFallback
+          ? "Qalbu · sumber saja"
+          : isNoSource
+            ? "Qalbu · belum ada sumber yang dicocokkan"
+            : "Qalbu · sumber tersedia di atas",
       ),
     );
     item.append(avatar(), bubble);
