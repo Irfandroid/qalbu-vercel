@@ -22,6 +22,9 @@ untuk semua kombinasi.
 
 ![Diagram flow Qalbu](docs/qalbu-flow.svg)
 
+Kumpulan diagram lengkap (request, safety, routing, retrieval, quality gate, ingestion, deploy,
+memori, personal harness, evaluasi): [\docs/diagrams/README.md\](docs/diagrams/README.md).
+
 Untuk risiko segera, aplikasi langsung mengirim respons krisis tetap dan tidak memanggil model.
 Jika retrieval gagal, sumber tidak cukup relevan, atau jawaban AI tidak lolos validasi, aplikasi
 menampilkan fallback jujur atau sources-only response.
