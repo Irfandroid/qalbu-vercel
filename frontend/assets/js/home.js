@@ -29,7 +29,7 @@ function showError(message) {
   input.focus();
 }
 
-function startReflection() {
+function startReflection(autosend = false) {
   const text = input.value.trim();
   if (!text) {
     showError("Tuliskan dulu apa yang sedang kamu rasakan.");
@@ -40,7 +40,9 @@ function startReflection() {
   } catch {
     // If session storage is unavailable, chat still opens with an empty composer.
   }
-  window.location.assign("/chat?new=1&draft=1");
+  window.location.assign(
+    "/chat?new=1&draft=1" + (autosend ? "&autosend=1" : ""),
+  );
 }
 
 if (dateLabel) {
@@ -63,7 +65,7 @@ if (input && count && startButton) {
       input.value = button.dataset.prompt || button.textContent.trim();
       updateCount();
       clearError();
-      input.focus();
+      startReflection(true);
     });
   });
   startButton.addEventListener("click", (event) => {

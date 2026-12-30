@@ -179,7 +179,7 @@ export function createChatRenderer({ result, conversation, onRetry }) {
   function renderResponse(data) {
     clearPending();
     const isFallback = FALLBACK_PATTERN.test(data.answer || "");
-    const isNoSource = data.mode === "no_source";
+
     const hasSources =
       (data.references || []).length > 0 ||
       (data.evidence || []).length > 0 ||
@@ -195,27 +195,7 @@ export function createChatRenderer({ result, conversation, onRetry }) {
       ),
       element("p", "reflection-text", data.answer || ""),
     );
-    if (!isFallback && !isNoSource) {
-      bubble.append(
-        element(
-          "small",
-          "meta reflection-attribution",
-          "Refleksi AI · sumber ditampilkan di bawah",
-        ),
-      );
-    }
     if (hasSources) bubble.append(buildSources(data));
-    bubble.append(
-      element(
-        "small",
-        "meta",
-        isFallback
-          ? "Qalbu · sumber saja"
-          : isNoSource
-            ? "Qalbu · belum ada sumber yang dicocokkan"
-            : "Qalbu · sumber tersedia di atas",
-      ),
-    );
     item.append(avatar(), bubble);
     result.before(item);
     scrollToLatest();

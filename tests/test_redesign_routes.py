@@ -68,11 +68,12 @@ def test_disclaimer_copy_is_present_and_accurate() -> None:
     masuk = Path("frontend/masuk.html").read_text(encoding="utf-8")
     riwayat = Path("frontend/riwayat.html").read_text(encoding="utf-8")
 
-    assert 'id="home-disclaimer-title"' in index
+    assert 'id="home-disclaimer-title"' not in index
     assert "/pengaturan#batasan" in index
-    assert "Qalbu bukan fatwa, terapi, atau layanan krisis." in index
-    assert "Jangan kirim data pribadi sensitif." in index
+    assert "/pengaturan#bantuan" in index
     assert 'id="batasan"' in settings
+    assert 'id="bantuan"' in settings
+    assert "Butuh bantuan profesional gratis?" in settings
     assert "Bukan fatwa atau otoritas agama" in settings
     assert "Bukan layanan kesehatan mental atau krisis" in settings
     assert "Refleksi AI dapat keliru" in settings

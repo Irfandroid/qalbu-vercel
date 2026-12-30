@@ -623,6 +623,30 @@
         "2:110",
         "9:103"
       ]
+    },
+    {
+      "query": "Umur 30 karir gini gini aja",
+      "expected": [
+        "2:216",
+        "65:3",
+        "94:5"
+      ]
+    },
+    {
+      "query": "orang tua banyak nuntut",
+      "expected": [
+        "2:286",
+        "41:34",
+        "17:23"
+      ]
+    },
+    {
+      "query": "gaji kecil kerjaan berat",
+      "expected": [
+        "2:268",
+        "65:3",
+        "94:5"
+      ]
     }
   ]
 }

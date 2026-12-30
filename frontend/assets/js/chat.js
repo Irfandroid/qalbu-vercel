@@ -158,19 +158,24 @@ message.addEventListener("keydown", (event) => {
 
 document.querySelectorAll(".suggestion").forEach((button) => {
   button.addEventListener("click", () => {
-    message.value = button.textContent;
+    const text = button.textContent.trim();
+    message.value = text;
     resizeComposer();
     updateComposerState();
-    message.focus();
+    submit(text);
   });
 });
 
+let autoSendDraft = false;
 try {
   const draft = sessionStorage.getItem(DRAFT_KEY);
   if (draft) message.value = draft;
+  autoSendDraft =
+    new URLSearchParams(window.location.search).get("autosend") === "1" && !!draft;
 } catch {
   // Draft handoff is optional; the composer still works without storage.
 }
 
 resizeComposer();
 updateComposerState();
+if (autoSendDraft) submit(message.value);

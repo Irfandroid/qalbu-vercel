@@ -1,4 +1,4 @@
-# Qalbu
+﻿# Qalbu
 
 Qalbu adalah aplikasi chat refleksi Al-Qur'an berbahasa Indonesia. User menulis kondisi
 emosional, aplikasi mencari sumber yang relevan dari corpus Quran lokal, lalu model Ollama
@@ -23,7 +23,7 @@ untuk semua kombinasi.
 ![Diagram flow Qalbu](docs/qalbu-flow.svg)
 
 Kumpulan diagram lengkap (request, safety, routing, retrieval, quality gate, ingestion, deploy,
-memori, personal harness, evaluasi): [\docs/diagrams/README.md\](docs/diagrams/README.md).
+memori, personal harness, evaluasi): [`docs/diagrams/README.md`](docs/diagrams/README.md).
 
 Untuk risiko segera, aplikasi langsung mengirim respons krisis tetap dan tidak memanggil model.
 Jika retrieval gagal, sumber tidak cukup relevan, atau jawaban AI tidak lolos validasi, aplikasi

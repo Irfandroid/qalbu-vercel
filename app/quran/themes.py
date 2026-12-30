@@ -60,6 +60,8 @@ THEMES: dict[str, dict[str, list[str]]] = {
             "ga sanggup",
             "nggak sanggup",
             "enggak sanggup",
+            "nuntut",
+            "dituntut",
         ],
         "retrieval_terms": ["beban sesuai kemampuan", "kesulitan", "pertolongan"],
     },
@@ -82,7 +84,16 @@ THEMES: dict[str, dict[str, list[str]]] = {
         "retrieval_terms": ["ampunan", "rahmat Allah", "taubat"],
     },
     "hubungan_sosial": {
-        "keywords": ["keluarga", "pasangan", "sepi", "sendirian", "sahabat", "teman"],
+        "keywords": [
+            "keluarga",
+            "pasangan",
+            "sepi",
+            "sendirian",
+            "sahabat",
+            "teman",
+            "orang tua",
+            "ortu",
+        ],
         "retrieval_terms": ["kedekatan Allah", "persaudaraan", "dukungan manusia"],
     },
     "tawakal": {
@@ -149,7 +160,17 @@ THEMES: dict[str, dict[str, list[str]]] = {
         "retrieval_terms": ["sabar", "ujian", "kemudahan setelah kesulitan"],
     },
     "tekanan_finansial_karier": {
-        "keywords": ["keuangan", "finansial", "pekerjaan", "karier", "rezeki", "utang"],
+        "keywords": [
+            "keuangan",
+            "finansial",
+            "pekerjaan",
+            "karier",
+            "karir",
+            "kerjaan",
+            "gaji",
+            "rezeki",
+            "utang",
+        ],
         "retrieval_terms": ["rezeki", "usaha", "tawakal", "Allah mencukupi"],
     },
     "kesepian": {
