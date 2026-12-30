@@ -1,4 +1,4 @@
-﻿# Qalbu
+# Qalbu
 
 Qalbu adalah aplikasi chat refleksi Al-Qur'an berbahasa Indonesia. User menulis kondisi
 emosional, aplikasi mencari sumber yang relevan dari corpus Quran lokal, lalu model Ollama
@@ -510,3 +510,16 @@ Set environment variables di Vercel:
 
 Login Google tidak diaktifkan di port ini (redirect URI Vercel belum didaftarkan); chat memakai
 rate limit in-memory per instance function. Batas fungsi Hobby: 300 detik per request.
+
+## Sumber IslamHouse (QuranEnc & HadeethEnc)
+
+Integrasi konten QuranEnc.com dan HadeethEnc.com mengikuti izin dan ketentuan tim IslamHouse:
+atribusi sumber saat teks ditampilkan, teks persis tanpa perubahan, AI hanya mengutip kata demi
+kata (tidak meringkas/menjelaskan teks sumber), dan teks mereka tidak pernah di-commit ke repo  - 
+hanya disimpan/diindeks di database lewat API sync. Detail aturan, implementasi, dan perintah
+sync ada di [`docs/ISLAMHOUSE.md`](docs/ISLAMHOUSE.md).
+
+```bash
+python -m scripts.islamhouse.quranenc --translation indonesian_affairs --sura 1 --dry-run
+python -m scripts.islamhouse.hadeethenc --language id --limit 20 --dry-run
+```
