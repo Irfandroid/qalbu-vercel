@@ -565,7 +565,7 @@ dan sitasi tidak dipercayakan kepada model.
 
 ### Biaya yang sengaja diterima
 
-- Cache dan rate limit hanya berlaku dalam satu proses.
+- Cache dan rate limit memakai Redis bersama bila REDIS_URL diset; fallback proses-lokal saat Redis tidak dikonfigurasi atau gagal.
 - Indexing corpus dilakukan di luar startup. Scraper membandingkan parent dan child aktual berdasarkan
   `verse_key`, deterministic ID, serta tipe child yang benar-benar memiliki isi; rerun tanpa perubahan
   tidak mengirim ulang row dan tidak menyentuh parent di luar inventory yang diminta. Katalog menghitung
