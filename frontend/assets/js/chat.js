@@ -6,7 +6,7 @@ import { consumeSSE } from "./sse.js";
 const MIN_COMPOSER_HEIGHT = 44;
 const MAX_COMPOSER_HEIGHT = 150;
 const NETWORK_ERROR_MESSAGE =
-  "Koneksi ke Qalbu terputus. Periksa jaringan lalu coba lagi.";
+  "Koneksi ke Lepas Rasa terputus. Periksa jaringan lalu coba lagi.";
 const GENERIC_ERROR_MESSAGE = "Terjadi kendala. Coba lagi.";
 const EMPTY_RESULT_MESSAGE = "Refleksi belum tersedia. Coba lagi.";
 const MAX_CHARS = 1500;
@@ -166,16 +166,19 @@ document.querySelectorAll(".suggestion").forEach((button) => {
   });
 });
 
-let autoSendDraft = false;
 try {
   const draft = sessionStorage.getItem(DRAFT_KEY);
   if (draft) message.value = draft;
-  autoSendDraft =
-    new URLSearchParams(window.location.search).get("autosend") === "1" && !!draft;
 } catch {
   // Draft handoff is optional; the composer still works without storage.
 }
 
 resizeComposer();
 updateComposerState();
-if (autoSendDraft) submit(message.value);
+function autosendDraft() {
+  if (!submitting && document.body.dataset.autosend === "1" && message.value.trim()) {
+    submit(message.value);
+  }
+}
+if (document.readyState === "complete") autosendDraft();
+else window.addEventListener("load", autosendDraft, { once: true });

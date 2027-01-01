@@ -167,7 +167,7 @@ function render(data, detail) {
         sourceUrl,
         caption:
           `${referenceLabel(data)}\n\n${data.translation || ""}\n\n` +
-          `${attribution}\nSumber: ${sourceUrl}\n\nQalbu: ${window.location.origin}`,
+          `${attribution}\nSumber: ${sourceUrl}\n\nLepas Rasa: ${window.location.origin}`,
       },
       share,
     ),

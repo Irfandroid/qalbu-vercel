@@ -15,7 +15,7 @@ def source_status(document: QuranDocument) -> str:
         return "Sumber: HadeethEnc.com"
     if is_official_kemenag(metadata):
         return "Sumber: API Al-Qur'an Kemenag · LPMQ Kementerian Agama RI."
-    return "Sumber terverifikasi dalam basis pengetahuan Qalbu."
+    return "Sumber terverifikasi dalam basis pengetahuan Lepas Rasa."
 
 
 def translation_name(metadata: dict) -> str:

@@ -72,7 +72,7 @@ function hadithCard(item) {
         caption:
           `${item.title ? item.title + "\n\n" : ""}${item.text || ""}\n\n` +
           `${attribution}\nSumber: ${item.source_url || "https://hadeethenc.com"}\n\n` +
-          `Qalbu: ${window.location.origin}`,
+          `Lepas Rasa: ${window.location.origin}`,
       },
       share,
     ),

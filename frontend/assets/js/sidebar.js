@@ -1,11 +1,10 @@
-// Mobile sidebar drawer with focus handling and Escape/backdrop close.
+// Hidden sidebar drawer: focus handling, Escape/backdrop close, inert when closed.
 
 const app = document.querySelector(".app-shell");
 const sidebar = document.querySelector("#sidebar");
 const toggle = document.querySelector("#sidebar-toggle");
 const closeButton = document.querySelector("#sidebar-close");
 const backdrop = document.querySelector("#sidebar-backdrop");
-const mobileQuery = window.matchMedia("(max-width: 767px)");
 
 if (app && sidebar && toggle && closeButton && backdrop) {
   const focusableSelector =
@@ -17,17 +16,15 @@ if (app && sidebar && toggle && closeButton && backdrop) {
   }
 
   function syncInert(open) {
-    const hiddenOnMobile = mobileQuery.matches && !open;
-    sidebar.inert = hiddenOnMobile;
-    if (hiddenOnMobile) sidebar.setAttribute("aria-hidden", "true");
-    else sidebar.removeAttribute("aria-hidden");
+    sidebar.inert = !open;
+    sidebar.setAttribute("aria-hidden", String(!open));
   }
 
   function setOpen(open) {
     app.classList.toggle("sidebar-open", open);
     document.body.classList.toggle("drawer-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Tutup navigasi" : "Buka navigasi");
+    toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
     backdrop.hidden = !open;
     syncInert(open);
     if (open) {
@@ -77,9 +74,5 @@ if (app && sidebar && toggle && closeButton && backdrop) {
     setTimeout(() => {
       if (isOpen()) setOpen(false);
     }, 0);
-  });
-  mobileQuery.addEventListener("change", (event) => {
-    if (!event.matches && isOpen()) setOpen(false);
-    syncInert(isOpen());
   });
 }

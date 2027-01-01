@@ -131,7 +131,7 @@ function drawCard(data) {
   ctx.fillStyle = FOREST;
   ctx.textAlign = "left";
   ctx.font = '600 38px "Playfair Display", serif';
-  ctx.fillText("Qalbu", 100, 140);
+  ctx.fillText("Lepas Rasa", 100, 140);
   ctx.fillStyle = MUTED;
   ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
   ctx.textAlign = "right";
