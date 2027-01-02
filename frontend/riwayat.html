@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183D32">
   <meta name="google" content="notranslate">
-  <title>Rasa terakhir · Lepas Rasa</title>
+  <title>Rasa terakhir · Qalbu</title>
   <link rel="icon" href="/assets/logo-64.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/logo-180.png">
   <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -22,12 +22,20 @@
         <span>Tutup</span>
       </button>
       <section class="sidebar-recent" aria-labelledby="recent-title">
-        <h2 class="sidebar-section-label" id="recent-title"><a href="/riwayat">Rasa terakhir</a></h2>
+        <h2 class="sidebar-section-label" id="recent-title"><a href="/riwayat" aria-current="page">Rasa terakhir</a></h2>
         <div id="history-list" class="history-list">
           <p class="sidebar-empty">Belum ada rasa tersimpan.</p>
         </div>
       </section>
       <nav class="sidebar-nav" aria-label="Menu lainnya">
+        <a class="nav-link" href="/ayat">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-book"></use></svg>
+          <span>Ayat Hari Ini</span>
+        </a>
+        <a class="nav-link" href="/hadis">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-scroll"></use></svg>
+          <span>Hadis Hari Ini</span>
+        </a>
         <a class="nav-link" href="/pengaturan">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-settings"></use></svg>
           <span>Pengaturan</span>
@@ -35,15 +43,18 @@
       </nav>
     </aside>
 
-    <div class="content-shell" id="main-content" tabindex="-1">
+    <div class="content-shell">
       <header class="app-topbar">
-        <a class="wordmark" href="/" aria-label="Lepas Rasa, beranda">Lepas Rasa<span class="wordmark-dot" aria-hidden="true">.</span></a>
+        <a class="brand" href="/" aria-label="Qalbu, beranda">
+          <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#i-leaf"></use></svg></span>
+          <span class="brand-name">Qalbu</span>
+        </a>
         <button class="icon-btn menu-toggle" id="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Buka menu">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-menu"></use></svg>
         </button>
       </header>
 
-      <main class="main">
+      <main class="main" id="main-content" tabindex="-1">
         <div class="main-inner">
           <header class="row-between">
             <div class="stack-sm grow">

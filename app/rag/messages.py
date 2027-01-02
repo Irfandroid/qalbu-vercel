@@ -1,4 +1,4 @@
-"""User-facing copy for non-generated Lepas Rasa responses.
+"""User-facing copy for non-generated Qalbu responses.
 
 Keeping this text in one module makes the product language reviewable without
 reading orchestration code. Generated reflections never come from here.
@@ -21,7 +21,7 @@ NO_RELEVANT_CONTEXT = (
 # non-streaming clients.
 TRANSLATION_UNAVAILABLE_BRIEF = (
     "Terjemahan Indonesia terverifikasi belum tersedia. "
-    "Lepas Rasa tidak akan menerjemahkan atau membuat refleksi dari model."
+    "Qalbu tidak akan menerjemahkan atau membuat refleksi dari model."
 )
 
 SOURCES_ONLY = (
@@ -31,16 +31,16 @@ SOURCES_ONLY = (
 
 # Scope routing
 SCOPE_LIMIT = (
-    "Lepas Rasa saat ini berfokus pada ruang refleksi dan informasi berbasis sumber "
+    "Qalbu saat ini berfokus pada ruang refleksi dan informasi berbasis sumber "
     "Al-Qur'an. Untuk pertanyaan praktis atau umum, gunakan sumber yang "
-    "sesuai; Lepas Rasa dapat membantu bila kamu ingin membahas sisi reflektifnya."
+    "sesuai; Qalbu dapat membantu bila kamu ingin membahas sisi reflektifnya."
 )
 OUT_OF_SCOPE = (
-    "Pertanyaan itu berada di luar ruang refleksi Lepas Rasa. "
-    "Ceritakan perasaan atau keadaan yang sedang kamu hadapi agar Lepas Rasa "
+    "Pertanyaan itu berada di luar ruang refleksi Qalbu. "
+    "Ceritakan perasaan atau keadaan yang sedang kamu hadapi agar Qalbu "
     "dapat mencari sumber Al-Qur'an yang relevan."
 )
 NEEDS_CLARIFICATION = (
     "Bisa ceritakan sedikit lebih spesifik tentang hal yang ingin kamu pahami? "
-    "Lepas Rasa dapat membantu refleksi dan mencari sumber Al-Qur'an yang relevan."
+    "Qalbu dapat membantu refleksi dan mencari sumber Al-Qur'an yang relevan."
 )

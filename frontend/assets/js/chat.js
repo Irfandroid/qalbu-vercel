@@ -6,7 +6,7 @@ import { consumeSSE } from "./sse.js";
 const MIN_COMPOSER_HEIGHT = 44;
 const MAX_COMPOSER_HEIGHT = 150;
 const NETWORK_ERROR_MESSAGE =
-  "Koneksi ke Lepas Rasa terputus. Periksa jaringan lalu coba lagi.";
+  "Koneksi ke Qalbu terputus. Periksa jaringan lalu coba lagi.";
 const GENERIC_ERROR_MESSAGE = "Terjadi kendala. Coba lagi.";
 const EMPTY_RESULT_MESSAGE = "Refleksi belum tersedia. Coba lagi.";
 const MAX_CHARS = 1500;

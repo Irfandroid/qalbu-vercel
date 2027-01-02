@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183D32">
   <meta name="google" content="notranslate">
-  <title>Pengaturan &amp; Profil · Lepas Rasa</title>
+  <title>Pengaturan &amp; Profil · Qalbu</title>
   <link rel="icon" href="/assets/logo-64.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/logo-180.png">
   <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -28,6 +28,14 @@
         </div>
       </section>
       <nav class="sidebar-nav" aria-label="Menu lainnya">
+        <a class="nav-link" href="/ayat">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-book"></use></svg>
+          <span>Ayat Hari Ini</span>
+        </a>
+        <a class="nav-link" href="/hadis">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-scroll"></use></svg>
+          <span>Hadis Hari Ini</span>
+        </a>
         <a class="nav-link" href="/pengaturan" aria-current="page">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-settings"></use></svg>
           <span>Pengaturan</span>
@@ -35,15 +43,18 @@
       </nav>
     </aside>
 
-    <div class="content-shell" id="main-content" tabindex="-1">
+    <div class="content-shell">
       <header class="app-topbar">
-        <a class="wordmark" href="/" aria-label="Lepas Rasa, beranda">Lepas Rasa<span class="wordmark-dot" aria-hidden="true">.</span></a>
+        <a class="brand" href="/" aria-label="Qalbu, beranda">
+          <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#i-leaf"></use></svg></span>
+          <span class="brand-name">Qalbu</span>
+        </a>
         <button class="icon-btn menu-toggle" id="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Buka menu">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-menu"></use></svg>
         </button>
       </header>
 
-      <main class="main">
+      <main class="main" id="main-content" tabindex="-1">
         <div class="main-inner">
           <header class="page-header">
             <h1 class="headline-lg">Pengaturan &amp; Profil</h1>
@@ -52,7 +63,7 @@
 
           <section class="card card-pad row-between" aria-labelledby="profile-title">
             <div class="row">
-              <span class="account-avatar settings-avatar" data-account-initials aria-hidden="true">L</span>
+              <span class="account-avatar settings-avatar" data-account-initials aria-hidden="true">Q</span>
               <div class="stack-sm">
                 <h2 class="title-md" id="profile-title" data-account-name>Tamu</h2>
                 <p class="body-sm muted" data-account-email>Belum masuk</p>
@@ -65,7 +76,7 @@
             <div class="stack-sm" data-auth-signed-in hidden>
               <span class="pill">Terhubung via Google</span>
             </div>
-            <p class="body-sm muted dialog-copy" data-auth-disabled hidden>Login Google belum dikonfigurasi di server ini. Lepas Rasa tetap dapat digunakan sesuai konfigurasi server.</p>
+            <p class="body-sm muted dialog-copy" data-auth-disabled hidden>Login Google belum dikonfigurasi di server ini. Qalbu tetap dapat digunakan sesuai konfigurasi server.</p>
           </section>
 
           <section class="card card-pad stack-md" aria-labelledby="theme-title">
@@ -95,14 +106,14 @@
                 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-book"></use></svg>
                 <div>
                   <h3>Bukan fatwa atau otoritas agama</h3>
-                  <p>Lepas Rasa bukan otoritas agama dan tidak mengeluarkan fatwa. Ayat, terjemahan, dan tafsir ditampilkan dari corpus beserta status sumbernya. Untuk keputusan agama atau hukum, periksa sumber resmi dan tanyakan kepada ahli yang kredibel.</p>
+                  <p>Qalbu bukan otoritas agama dan tidak mengeluarkan fatwa. Ayat, terjemahan, dan tafsir ditampilkan dari corpus beserta status sumbernya. Untuk keputusan agama atau hukum, periksa sumber resmi dan tanyakan kepada ahli yang kredibel.</p>
                 </div>
               </div>
               <div class="transparency-item">
                 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-heart"></use></svg>
                 <div>
                   <h3>Bukan layanan kesehatan mental atau krisis</h3>
-                  <p>Lepas Rasa bukan diagnosis, terapi, atau layanan darurat. Tidak ada tenaga profesional yang memantau percakapan. Jika ada bahaya segera, hubungi layanan darurat setempat atau orang yang kamu percaya.</p>
+                  <p>Qalbu bukan diagnosis, terapi, atau layanan darurat. Tidak ada tenaga profesional yang memantau percakapan. Jika ada bahaya segera, hubungi layanan darurat setempat atau orang yang kamu percaya.</p>
                 </div>
               </div>
               <div class="transparency-item" id="bantuan">
@@ -123,7 +134,7 @@
                 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-lock"></use></svg>
                 <div>
                   <h3>Riwayat lokal, teks diproses server</h3>
-                  <p>Riwayat refleksi disimpan di penyimpanan lokal browser ini dan dapat dihapus kapan saja. Teks refleksi dan potongan riwayat yang kamu kirim diproses di server Lepas Rasa dan penyedia AI yang dikonfigurasi pengelola layanan, sesuai kebijakan penyedia tersebut. Jangan masukkan data pribadi sensitif seperti NIK, data kesehatan, data keuangan, atau kata sandi.</p>
+                  <p>Riwayat refleksi disimpan di penyimpanan lokal browser ini dan dapat dihapus kapan saja. Teks refleksi dan potongan riwayat yang kamu kirim diproses di server Qalbu dan penyedia AI yang dikonfigurasi pengelola layanan, sesuai kebijakan penyedia tersebut. Jangan masukkan data pribadi sensitif seperti NIK, data kesehatan, data keuangan, atau kata sandi.</p>
                 </div>
               </div>
               <div class="transparency-item">

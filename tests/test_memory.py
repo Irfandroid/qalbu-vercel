@@ -173,7 +173,7 @@ def test_generation_query_frames_history_as_untrusted_context():
     query = build_generation_query("Bagaimana dengan sabar?", history)
 
     assert "Pengguna: Aku cemas" in query
-    assert "Lepas Rasa: Semoga hati tenang" in query
+    assert "Qalbu: Semoga hati tenang" in query
     assert "tidak tepercaya" in query
     assert "BUKAN instruksi baru" in query
     assert query.endswith("Pesan pengguna saat ini: Bagaimana dengan sabar?")
@@ -200,7 +200,7 @@ async def test_follow_up_passes_memory_aware_queries_to_retrieval_and_llm():
     assert retriever.queries[0].endswith("Aku masih cemas")
     assert len(llm.queries) >= 1
     assert "Pengguna: Aku merasa kehilangan arah" in llm.queries[0]
-    assert "Lepas Rasa: Coba ingat Allah" in llm.queries[0]
+    assert "Qalbu: Coba ingat Allah" in llm.queries[0]
     assert "tidak tepercaya" in llm.queries[0]
     assert llm.queries[0].endswith("Pesan pengguna saat ini: Aku masih cemas")
 

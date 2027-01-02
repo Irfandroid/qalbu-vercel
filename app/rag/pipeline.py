@@ -96,7 +96,7 @@ def build_generation_query(message: str, history: Sequence[ChatHistoryItem]) -> 
         return f"Pesan pengguna: {message}"
     notes = []
     for item in list(history)[-MAX_GENERATION_HISTORY:]:
-        speaker = "Pengguna" if item.role == "user" else "Lepas Rasa"
+        speaker = "Pengguna" if item.role == "user" else "Qalbu"
         notes.append(f"{speaker}: {_snippet(item.content)}")
     transcript = "\n".join(notes)
     return (

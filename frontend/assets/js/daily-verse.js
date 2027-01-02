@@ -155,6 +155,7 @@ function render(data, detail) {
   share.type = "button";
   share.className = "btn btn-secondary btn-sm";
   share.textContent = "Bagikan";
+  share.setAttribute("aria-label", "Bagikan " + referenceLabel(data));
   share.addEventListener("click", () =>
     openShareCard(
       {
@@ -167,7 +168,7 @@ function render(data, detail) {
         sourceUrl,
         caption:
           `${referenceLabel(data)}\n\n${data.translation || ""}\n\n` +
-          `${attribution}\nSumber: ${sourceUrl}\n\nLepas Rasa: ${window.location.origin}`,
+          `${attribution}\nSumber: ${sourceUrl}\n\nQalbu: ${window.location.origin}`,
       },
       share,
     ),

@@ -1,8 +1,8 @@
-# Lepas Rasa Design System and Frontend System Design
+# Qalbu Design System and Frontend System Design
 
-Status: implemented source of truth for the Lepas Rasa web frontend.
+Status: implemented source of truth for the Qalbu web frontend.
 Product code, API names, and storage keys still use `qalbu` internally.
-Visible brand and copy use **Lepas Rasa**.
+Visible brand and copy use **Qalbu**.
 
 Implementation lives in `frontend/assets/css/tokens.css`,
 `frontend/assets/css/app.css`, page CSS files, and ES modules under
@@ -21,7 +21,7 @@ ENERGY 1 / RHYTHM 1 / MOTION 1.`
   gold point.
 - **Moments.** The home writing field and the first result block are the only
   rich surfaces.
-- **Signature.** The wordmark `Lepas Rasa.` with one muted gold period.
+- **Signature.** The leaf logo mark in a forest disc beside the `Qalbu` wordmark.
 - **Dials.** `ENERGY 1 / RHYTHM 1 / MOTION 1`.
 
 ### Product principles
@@ -30,7 +30,9 @@ ENERGY 1 / RHYTHM 1 / MOTION 1.`
    writing surface. No date, prompt chips, verse preview, or advice before the
    user presses the arrow.
 2. **Hidden sidebar.** The menu stays out of sight on every viewport. Opening
-   it reveals only `Rasa terakhir` and `Pengaturan`.
+   it reveals `Rasa terakhir`, the daily sources `Ayat Hari Ini` and
+   `Hadis Hari Ini`, and `Pengaturan`. The home footer repeats the two daily
+   source links quietly.
 3. **Arrow means send.** The submit control is a 44px icon button with an
    accessible name, no visible button text. It sends immediately.
 4. **Quote after the arrow.** The verse, translation, tafsir, and reflection
@@ -39,7 +41,7 @@ ENERGY 1 / RHYTHM 1 / MOTION 1.`
    separate labels and boundaries.
 6. **Honest states.** Loading, empty, error, and crisis states explain what
    happened and what to do next.
-7. **Inclusive naming.** `Lepas Rasa` does not require the user to identify as
+7. **Inclusive naming.** `Qalbu` does not require the user to identify as
    Muslim. Islamic source material remains clearly attributed when shown.
 8. **Accessible by construction.** Keyboard operation, focus return, 44px
    targets, contrast, reduced motion, and 320px reflow are baseline behavior.
@@ -104,10 +106,10 @@ the viewport minus its gutters.
 
 | Component | Desktop | Mobile | Contract |
 |---|---|---|---|
-| Wordmark | 18px / 22px, Playfair 500 | 17px / 22px | Links to `/`; gold period is decorative |
+| Brand lockup | 36px leaf mark + 20px Playfair 500 `Qalbu` | 36px mark + 19px name | Links to `/`; favicon and logo PNG assets stay in place |
 | Topbar menu button | 44x44px | 44x44px | `aria-label="Buka menu"` toggles drawer |
 | Sidebar drawer | `min(320px, 88vw)` | `min(320px, 88vw)` | Closed and inert by default; focus trapped when open |
-| Sidebar rows | 44px min, 12px label, 13px item title | Same | Only `Rasa terakhir` list and `Pengaturan` |
+| Sidebar rows | 44px min, 12px label, 13px item title | Same | `Rasa terakhir` list, `Ayat Hari Ini`, `Hadis Hari Ini`, `Pengaturan` |
 | Home greeting | 12px / 16px, muted | 12px / 16px | Always `Assalamu'alaikum`, small |
 | Home question | `clamp(26px, 3.4vw, 34px)` / 1.22 | `clamp(24px, 6.8vw, 28px)` | Playfair 500, balanced |
 | Home textarea | 17px / 27px, min-height 132px | 16px / 26px, min-height 120px | 24px radius, no visible label text except the question |
@@ -145,7 +147,7 @@ on forest 11.98:1; dark text 14.41:1, dark muted 9.09:1, dark primary
 
 | Family | Role | Reason |
 |---|---|---|
-| Playfair Display | Wordmark, question, headings, verse translation | Calm editorial voice without decorative calligraphy |
+| Playfair Display | Brand wordmark, question, headings, verse translation | Calm editorial voice without decorative calligraphy |
 | Plus Jakarta Sans | UI, body, controls | Clear Indonesian reading at 12 to 17px |
 | Amiri | Quranic Arabic | Preserves harakat and right-to-left rhythm |
 
@@ -157,8 +159,8 @@ tracking below 16px, body measure 65 to 75 characters, form fields at least
 
 | Component | Behavior | Accessibility contract |
 |---|---|---|
-| App topbar | Wordmark left, menu button right, sticky | 44px targets, no extra status pills |
-| Sidebar drawer | Hidden on all widths, opens on button, closes on Escape/backdrop/close | `aria-expanded`, `aria-controls`, `inert` when closed, focus trap, focus returns to trigger |
+| App topbar | Brand lockup left, menu button right, sticky | 44px targets, no extra status pills |
+| Sidebar drawer | Hidden on all widths, opens on button, closes on Escape/backdrop/close | `aria-expanded`, `aria-controls`, `inert` when closed, page content inert while open, focus trap, focus returns to trigger |
 | Sidebar recent list | Shows up to 5 local sessions; heading links to `/riwayat` | Real links, empty state explains next action, 44px rows |
 | Home writing field | One form, Enter sends, Shift+Enter makes a new line | Visible question is `<label for>`, error `role="alert"`, 16px input text, hidden shortcut hint |
 | Arrow submit | Icon-only button submits immediately | `aria-label="Kirim"`, disabled state visible, 44px target |
@@ -185,11 +187,13 @@ and in settings.
   or visible chat header on the result page.
 - **No visible verse on home.** Source text appears only after the arrow.
 - **No persistent navigation.** No desktop rail, no mobile bottom bar.
-  Sidebar content is limited to `Rasa terakhir` and `Pengaturan`.
+  Sidebar content is limited to `Rasa terakhir`, `Ayat Hari Ini`,
+  `Hadis Hari Ini`, and `Pengaturan`; the home footer repeats the two daily
+  source links so those features stay discoverable.
 - **No decorative motion.** Dials `1 / 1 / 1`: hover color/surface, press
   scale, and functional motion only. Reduced-motion disables transitions.
 - **No gradients, glow, glass, or decorative status dots.** One accent:
-  forest for primary action and focus; gold only for the wordmark point and
+  forest for primary action and focus; gold only for the leaf mark detail and
   source labels.
 - **No invented content.** No fake names, stats, testimonials, or placeholder
   avatars. Empty history says it is empty.
@@ -210,12 +214,21 @@ and in settings.
   control. Container focus rings are acceptable only when the inner control
   removes its outline and the container ring is clearly visible.
 - Touch targets at least 44x44px with spacing.
-- Sidebar traps Tab while open, closes on Escape and backdrop, restores focus.
+- Sidebar traps Tab while open, marks page content `inert`, closes on Escape
+  and backdrop, restores focus to its trigger.
 - Native dialogs close on Escape and restore focus to their trigger.
-- Skip link is the first focusable element on every shell page.
+- Skip link is the first focusable element and targets the `<main>` landmark
+  on every shell page.
 - `lang="id"`, unique `<title>`, one `<h1>`, logical heading order,
-  landmarks, and unique accessible names.
-- No horizontal overflow at 320px or 200% zoom.
+  landmarks, and unique accessible names. Arabic passages carry `lang="ar"`
+  and `dir="rtl"`.
+- Every form field has a visible `<label>`; icon-only controls have
+  `aria-label`; errors set `aria-invalid` and are announced.
+- Chat message rows expose sender names and keep live regions to state
+  changes, not streamed tokens.
+- Touch targets are at least 44x44px except inline links inside prose.
+- No horizontal overflow at 320px or 200% zoom; `scroll-padding-top` keeps
+  focused content clear of the sticky topbar.
 - Form controls use at least 16px text and matching `inputmode`.
 - `prefers-reduced-motion: reduce` removes non-essential movement.
 

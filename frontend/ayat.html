@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183D32">
   <meta name="google" content="notranslate">
-  <title>Ayat Hari Ini · Lepas Rasa</title>
+  <title>Ayat Hari Ini · Qalbu</title>
   <link rel="icon" href="/assets/logo-64.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/logo-180.png">
   <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -28,6 +28,14 @@
         </div>
       </section>
       <nav class="sidebar-nav" aria-label="Menu lainnya">
+        <a class="nav-link" href="/ayat" aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-book"></use></svg>
+          <span>Ayat Hari Ini</span>
+        </a>
+        <a class="nav-link" href="/hadis">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-scroll"></use></svg>
+          <span>Hadis Hari Ini</span>
+        </a>
         <a class="nav-link" href="/pengaturan">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-settings"></use></svg>
           <span>Pengaturan</span>
@@ -35,15 +43,18 @@
       </nav>
     </aside>
 
-    <div class="content-shell" id="main-content" tabindex="-1">
+    <div class="content-shell">
       <header class="app-topbar">
-        <a class="wordmark" href="/" aria-label="Lepas Rasa, beranda">Lepas Rasa<span class="wordmark-dot" aria-hidden="true">.</span></a>
+        <a class="brand" href="/" aria-label="Qalbu, beranda">
+          <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#i-leaf"></use></svg></span>
+          <span class="brand-name">Qalbu</span>
+        </a>
         <button class="icon-btn menu-toggle" id="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Buka menu">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-menu"></use></svg>
         </button>
       </header>
 
-      <main class="main">
+      <main class="main" id="main-content" tabindex="-1">
         <div class="main-inner">
           <header class="page-header">
             <p class="eyebrow"><time id="ayat-date"></time></p>
@@ -60,7 +71,7 @@
 
           <section class="card card-pad stack-md" aria-labelledby="reflect-daily-title">
             <h2 class="headline-sm" id="reflect-daily-title">Bawa ayat ini ke ruang refleksi</h2>
-            <p class="body-md muted max-prose">Lepas Rasa dapat menemanimu menuliskan apa yang terasa, lalu membantu menemukan ayat dan tafsir yang relevan.</p>
+            <p class="body-md muted max-prose">Qalbu dapat menemanimu menuliskan apa yang terasa, lalu membantu menemukan ayat dan tafsir yang relevan.</p>
             <div class="row-between">
               <a class="btn btn-primary" id="reflect-daily" href="/chat?new=1">
                 <span>Refleksikan Ayat Ini</span>

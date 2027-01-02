@@ -124,7 +124,7 @@ class SafetyGuardrails:
                         "Aku turut prihatin kamu sedang menghadapi ini. Jika ada risiko "
                         "menyakiti diri sendiri atau orang lain sekarang, hubungi layanan "
                         "darurat setempat atau orang tepercaya yang bisa menemani kamu. "
-                        "Lepas Rasa bukan pengganti bantuan krisis atau profesional."
+                        "Qalbu bukan pengganti bantuan krisis atau profesional."
                     ),
                     category="immediate_danger",
                     pattern_id=pattern_id,

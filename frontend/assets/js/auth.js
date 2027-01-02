@@ -46,7 +46,7 @@ function readableName(user) {
 function initialsFor(user) {
   const source = readableName(user).trim();
   const parts = source.split(/[\s._-]+/).filter(Boolean);
-  if (!parts.length) return "L";
+  if (!parts.length) return "Q";
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
@@ -58,7 +58,7 @@ function updateAccountDisplays(user) {
     node.textContent = signedIn ? readableName(user) : "Tamu";
   });
   document.querySelectorAll("[data-account-initials]").forEach((node) => {
-    node.textContent = signedIn ? initialsFor(user) : "L";
+    node.textContent = signedIn ? initialsFor(user) : "Q";
   });
   document.querySelectorAll("[data-account-email]").forEach((node) => {
     node.textContent = signedIn ? user.email || "" : "Belum masuk";

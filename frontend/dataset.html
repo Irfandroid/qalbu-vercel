@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183D32">
   <meta name="google" content="notranslate">
-  <title>Dataset Quran · Lepas Rasa</title>
+  <title>Dataset Quran · Qalbu</title>
   <link rel="icon" href="/assets/logo-64.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/logo-180.png">
   <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -28,6 +28,14 @@
         </div>
       </section>
       <nav class="sidebar-nav" aria-label="Menu lainnya">
+        <a class="nav-link" href="/ayat">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-book"></use></svg>
+          <span>Ayat Hari Ini</span>
+        </a>
+        <a class="nav-link" href="/hadis">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-scroll"></use></svg>
+          <span>Hadis Hari Ini</span>
+        </a>
         <a class="nav-link" href="/pengaturan">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-settings"></use></svg>
           <span>Pengaturan</span>
@@ -35,19 +43,22 @@
       </nav>
     </aside>
 
-    <div class="content-shell" id="main-content" tabindex="-1">
+    <div class="content-shell">
       <header class="app-topbar">
-        <a class="wordmark" href="/" aria-label="Lepas Rasa, beranda">Lepas Rasa<span class="wordmark-dot" aria-hidden="true">.</span></a>
+        <a class="brand" href="/" aria-label="Qalbu, beranda">
+          <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#i-leaf"></use></svg></span>
+          <span class="brand-name">Qalbu</span>
+        </a>
         <button class="icon-btn menu-toggle" id="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Buka menu">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-menu"></use></svg>
         </button>
       </header>
 
-      <main class="main">
+      <main class="main" id="main-content" tabindex="-1">
         <div class="main-inner dataset-inner">
           <header class="page-header">
             <p class="eyebrow">Inventaris sumber</p>
-            <h1 class="display">Ayat yang menjadi ruang kerja Lepas Rasa</h1>
+            <h1 class="display">Ayat yang menjadi ruang kerja Qalbu</h1>
             <p class="body-lg muted max-prose">Daftar ini memuat referensi ayat yang tersedia di corpus aktif. Teks Arab, terjemahan, dan tafsir diambil di server dari sumber aktif saat dipakai untuk retrieval.</p>
           </header>
 
@@ -77,7 +88,7 @@
           <section class="request-card" id="request-dataset" aria-labelledby="request-title">
             <p class="eyebrow">Permintaan manual</p>
             <h2 id="request-title">Minta tambah ayat atau surat</h2>
-            <p class="request-copy">Tulis ayat atau surat yang ingin ditambahkan, lalu jelaskan alasannya. Lepas Rasa akan membuat teks permintaan untuk kamu salin dan kirimkan.</p>
+            <p class="request-copy">Tulis ayat atau surat yang ingin ditambahkan, lalu jelaskan alasannya. Qalbu akan membuat teks permintaan untuk kamu salin dan kirimkan.</p>
             <form class="request-form" id="request-form">
               <div class="field">
                 <label for="request-reference">Ayat atau surat</label>
@@ -91,7 +102,7 @@
               <button class="request-action" type="submit">Salin Permintaan</button>
               <p class="request-status" id="request-status" role="status" aria-live="polite"></p>
               <label class="field-label" id="request-output-label" for="request-output" hidden>Teks permintaan</label>
-              <textarea class="request-output" id="request-output" aria-label="Teks permintaan dataset yang dapat disalin" readonly hidden></textarea>
+              <textarea class="request-output" id="request-output" readonly hidden></textarea>
             </form>
           </section>
 

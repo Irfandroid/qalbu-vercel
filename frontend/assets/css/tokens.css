@@ -1,4 +1,4 @@
-/* Lepas Rasa design tokens, self-hosted fonts, and base resets. */
+/* Qalbu design tokens, self-hosted fonts, and base resets. */
 
 @font-face {
   font-family: "Playfair Display";
@@ -164,6 +164,7 @@ html[data-theme="dark"] {
 html {
   max-width: 100%;
   background: var(--bg);
+  scroll-padding-top: calc(var(--topbar-height) + 12px);
 }
 
 body {

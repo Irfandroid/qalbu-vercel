@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -25,6 +26,7 @@ def test_pages_keep_base_accessibility_and_copy_baseline() -> None:
         "index.html",
         "chat.html",
         "ayat.html",
+        "hadis.html",
         "riwayat.html",
         "pengaturan.html",
         "masuk.html",
@@ -61,10 +63,12 @@ def test_redline_copy_and_dataset_style_regressions_are_absent() -> None:
     assert "font-weight: 700" not in dataset_css
 
 
-def test_beranda_uses_lepas_rasa_writing_prompt() -> None:
+def test_beranda_uses_qalbu_writing_prompt() -> None:
     index = Path("frontend/index.html").read_text(encoding="utf-8")
 
-    assert "Lepas Rasa" in index
+    assert "Qalbu" in index
+    assert 'href="/assets/icons.svg#i-leaf"' in index
+    assert "Lepas Rasa" not in index
     assert "Assalamu'alaikum" in index
     assert "Apa yang terasa berat hari ini?" in index
     assert 'id="home-form"' in index
@@ -72,18 +76,49 @@ def test_beranda_uses_lepas_rasa_writing_prompt() -> None:
     assert 'aria-label="Kirim"' in index
     assert "Ruang Refleksi" not in index
     assert "Refleksi terakhir" not in index
-    assert "Qalbu" not in index
     assert "daily-verse" not in index
 
 
-def test_sidebar_only_lists_rasa_terakhir_and_pengaturan() -> None:
+def test_sidebar_lists_daily_sources_and_pengaturan() -> None:
     index = Path("frontend/index.html").read_text(encoding="utf-8")
 
     assert 'aria-label="Menu"' in index
     assert "Rasa terakhir" in index
+    assert 'href="/ayat"' in index
+    assert 'href="/hadis"' in index
     assert 'href="/pengaturan"' in index
-    for label in ("Beranda", "Sesi Refleksi", "Ayat Hari Ini", "Riwayat Refleksi"):
+    assert "Ayat Hari Ini" in index
+    assert "Hadis Hari Ini" in index
+    for label in ("Beranda", "Sesi Refleksi", "Riwayat Refleksi"):
         assert label not in index, label
+
+
+def test_skip_links_target_main_content() -> None:
+    files = (
+        "index.html",
+        "ayat.html",
+        "hadis.html",
+        "riwayat.html",
+        "pengaturan.html",
+        "dataset.html",
+        "dataset-detail.html",
+    )
+    for name in files:
+        text = Path("frontend", name).read_text(encoding="utf-8")
+        assert 'class="content-shell" id="main-content"' not in text, name
+        assert re.search(
+            r"<main[^>]*id=\"main-content\"", text
+        ), name
+    chat = Path("frontend/chat.html").read_text(encoding="utf-8")
+    assert re.search(r"<main[^>]*id=\"chat-main\"", chat)
+    assert 'href="#chat-main"' in chat
+
+
+def test_hadis_search_field_has_a_visible_label() -> None:
+    hadis = Path("frontend/hadis.html").read_text(encoding="utf-8")
+
+    assert '<label for="hadith-q">' in hadis
+    assert 'class="sr-only" for="hadith-q"' not in hadis
 
 
 def test_disclaimer_copy_is_present_and_accurate() -> None:

@@ -130,6 +130,10 @@ function buildHadiths(data) {
       link.href = hadith.source_url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
+      link.setAttribute(
+        "aria-label",
+        "Buka di HadeethEnc.com: " + (hadith.title || "hadis ini"),
+      );
       card.append(link);
     }
     section.append(card);
@@ -139,6 +143,7 @@ function buildHadiths(data) {
 
 function buildMessageRow(kind) {
   const row = element("article", "message-row " + kind);
+  row.setAttribute("aria-label", kind === "user" ? "Kamu" : "Qalbu");
   return row;
 }
 
@@ -174,9 +179,8 @@ export function createChatRenderer({ result, conversation, onRetry }) {
     clearPending();
     const item = buildMessageRow("assistant");
     const bubble = element("div", "bubble skeleton");
-    bubble.setAttribute("aria-label", "Sedang menyiapkan refleksi");
     bubble.innerHTML =
-      '<div class="bone"></div><div class="bone"></div><div class="bone"></div>';
+      '<div class="bone" aria-hidden="true"></div><div class="bone" aria-hidden="true"></div><div class="bone" aria-hidden="true"></div>';
     const note = element(
       "p",
       "loading-note",
